@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101e1a">
+    <meta name="description" content="A follow-along basketball lesson for beginners, played with a real ball.">
+    <link rel="icon" href="data:,">
+    <title>Dribble Quest · Rookie Forest</title>
+  </head>
+  <body data-mode="setup">
+    <div class="app">
+      <header class="bar">
+        <div class="wordmark"><span class="brand-mark" aria-hidden="true"><i></i></span> Dribble <strong>Quest</strong></div>
+        <div class="header-controls" id="live-controls" hidden>
+          <span class="timer" id="time" aria-label="Time remaining">0:45</span>
+          <button class="small-button" type="button" id="pause">Ⅱ <span>Pause</span></button>
+        </div>
+        <span class="edition" id="edition">Basketball practice</span>
+      </header>
+
+      <main class="layout">
+        <section class="setup" id="setup" aria-labelledby="title">
+          <p class="eyebrow"><span class="diamond" aria-hidden="true"></span> Your first adventure</p>
+          <h1 id="title">Rookie<br><em>Forest</em></h1>
+          <p class="intro">Grab a basketball. Follow the coach’s hands and bounce your way to the forest gate.</p>
+          <ul class="lesson-details" aria-label="Lesson details">
+            <li>45 seconds</li><li>Beginner</li><li>Feet stay still</li>
+          </ul>
+          <p class="space-note">Find a flat, clear spot with room to bounce the ball on both sides.</p>
+          <button class="primary" type="button" id="start" disabled>Start adventure <span aria-hidden="true">▶</span></button>
+          <details class="settings">
+            <summary>Sound &amp; motion</summary>
+            <div class="options">
+              <label><input type="checkbox" id="music" checked> Music</label>
+              <label><input type="checkbox" id="effects" checked> Bounce sounds</label>
+              <label><input type="checkbox" id="voice" disabled> Device voice</label>
+              <label><input type="checkbox" id="reduced"> Reduced motion</label>
+              <small id="voice-note">Device voice uses an offline English voice when available.</small>
+            </div>
+          </details>
+        </section>
+
+        <section class="stage" aria-label="Rookie Forest game">
+          <div class="view">
+            <canvas id="world" role="img" aria-label="A block-style basketball coach demonstrates the moves from behind"></canvas>
+            <div class="scene-label" id="scene-label"><span class="diamond" aria-hidden="true"></span> Rookie Forest</div>
+            <figure class="closeup" id="closeup" hidden>
+              <canvas id="demo-view" aria-hidden="true"></canvas>
+              <figcaption>Front view · Same sides</figcaption>
+            </figure>
+            <div class="overlay" id="interruption" hidden>
+              <section class="panel" aria-labelledby="paused-title">
+                <h2 id="paused-title">On a break</h2>
+                <p>Pick up from the same beat.</p>
+                <button class="primary" type="button" id="resume">Resume <span aria-hidden="true">▶</span></button>
+                <div class="panel-actions">
+                  <button class="small-button" type="button" id="restart">Restart</button>
+                  <button class="small-button" type="button" id="exit">Exit to setup</button>
+                </div>
+              </section>
+            </div>
+            <div class="overlay" id="result" hidden>
+              <section class="panel" aria-labelledby="finish-title">
+                <div class="finish-icon" aria-hidden="true">✓</div>
+                <h2 id="finish-title" tabindex="-1">Forest gate reached!</h2>
+                <p>You finished the 45-second lesson.</p>
+                <button class="primary" type="button" id="replay">Play again <span aria-hidden="true">↻</span></button>
+                <button class="small-button" type="button" id="back">Back to setup</button>
+              </section>
+            </div>
+            <div class="overlay" id="error" hidden>
+              <section class="panel" aria-labelledby="error-title">
+                <h2 id="error-title" tabindex="-1">Rookie Forest needs 3D graphics</h2>
+                <p id="error-message">Try a browser with WebGL 2 and graphics acceleration enabled.</p>
+                <button class="small-button" type="button" id="reload">Reload game</button>
+              </section>
+            </div>
+          </div>
+
+          <div id="hud" class="hud" hidden>
+            <div id="progress" class="progress" aria-hidden="true"></div>
+            <div class="cue-mark" id="cue-mark" aria-hidden="true"></div>
+            <div class="cue">
+              <h2 id="cue-title"></h2>
+              <p id="cue-hint"></p>
+            </div>
+            <div class="beat-cues">
+              <div class="pips" aria-label="Four-beat count">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div class="next" id="preview">
+                <span>Up next</span>
+                <strong id="next-move"></strong>
+              </div>
+            </div>
+          </div>
+          <p class="scene-footer" id="scene-footer"><span><i></i> Rear coach view</span><span>Left on screen is your left.</span></p>
+        </section>
+        <p id="announcement" class="sr-only" aria-live="polite"></p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+Extract the ZIP before opening index.html in Chrome or Edge on a computer. Do not use an attachment preview. For iPhone/iPad, serve the game from a web server and open its URL in Safari. If the screen appears but buttons do nothing, verify JavaScript is enabled. Audio and fullscreen depend on browser support.
+Optional local server: in this folder run python -m http.server 8000 and open http://localhost:8000.

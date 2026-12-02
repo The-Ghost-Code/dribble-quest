@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "id": "rookie-forest",
+  "title": "Rookie Forest",
+  "status": "proposed-content-not-implemented",
+  "difficulty": "beginner",
+  "bpm": 80,
+  "totalBeats": 240,
+  "durationSeconds": 180,
+  "previewBeats": 2,
+  "motionDefault": "stationary",
+  "motionOptions": [
+    "stationary",
+    "controlled_steps"
+  ],
+  "notes": [
+    "Ready and finish counts included in total.",
+    "Jump stop segments include gathering, one small two-foot landing and holding; reset starts a new drill.",
+    "Coach may demonstrate the movement before starting the timed lesson.",
+    "Alternate cues forward/back every two beats during forward_back.",
+    "The animation system must resolve hand transitions explicitly and provide a controlled hand switch or gather/reset if necessary."
+  ],
+  "segments": [
+    {
+      "id": "s01",
+      "skill": "ready",
+      "beats": 4,
+      "cue": "Get ready",
+      "phase": "intro"
+    },
+    {
+      "id": "s02",
+      "skill": "left",
+      "beats": 8,
+      "cue": "Left hand",
+      "phase": "rehearsal",
+      "hand": "left"
+    },
+    {
+      "id": "s03",
+      "skill": "right",
+      "beats": 8,
+      "cue": "Right hand",
+      "phase": "rehearsal",
+      "hand": "right"
+    },
+    {
+      "id": "s04",
+      "skill": "crossover",
+      "beats": 8,
+      "cue": "Switch hands",
+      "phase": "rehearsal"
+    },
+    {
+      "id": "s05",
+      "skill": "left",
+      "beats": 8,
+      "cue": "Left hand",
+      "phase": "practice",
+      "hand": "left"
+    },
+    {
+      "id": "s06",
+      "skill": "right",
+      "beats": 8,
+      "cue": "Right hand",
+      "phase": "practice",
+      "hand": "right"
+    },
+    {
+      "id": "s07",
+      "skill": "crossover",
+      "beats": 8,
+      "cue": "Switch hands",
+      "phase": "practice"
+    },
+    {
+      "id": "s08",
+      "skill": "recovery",
+      "beats": 4,
+      "cue": "Rest and reset",
+      "phase": "transition"
+    },
+    {
+      "id": "s09",
+      "skill": "forward_back",
+      "beats": 8,
+      "cue": "Two forward, two back",
+      "phase": "rehearsal",
+      "hand": "right"
+    },
+    {
+      "id": "s10",
+      "skill": "forward_back",
+      "beats": 8,
+      "cue": "Two forward, two back",
+      "phase": "rehearsal",
+      "hand": "left"
+    },
+    {
+      "id": "s11",
+      "skill": "right",
+      "beats": 8,
+      "cue": "Right hand",
+      "phase": "practice",
+      "hand": "right"
+    },
+    {
+      "id": "s12",
+      "skill": "left",
+      "beats": 8,
+      "cue": "Left hand",
+      "phase": "practice",
+      "hand": "left"
+    },
+    {
+      "id": "s13",
+      "skill": "jump_stop",
+      "beats": 8,
+      "cue": "Gather, jump stop, hold",
+      "phase": "rehearsal",
+      "hand": "left"
+    },
+    {
+      "id": "s14",
+      "skill": "reset",
+      "beats": 4,
+      "cue": "Reset for a new drill",
+      "phase": "transition"
+    },
+    {
+      "id": "s15",
+      "skill": "right",
+      "beats": 8,
+      "cue": "Right hand",
+      "phase": "practice",
+      "hand": "right"
+    },
+    {
+      "id": "s16",
+      "skill": "jump_stop",
+      "beats": 8,
+      "cue": "Gather, jump stop, hold",
+      "phase": "rehearsal",
+      "hand": "right"
+    },
+    {
+      "id": "s17",
+      "skill": "reset",
+      "beats": 4,
+      "cue": "Reset for a new drill",
+      "phase": "transition"
+    },
+    {
+      "id": "s18",
+      "skill": "left",
+      "beats": 16,
+      "cue": "Left hand",
+      "phase": "practice",
+      "hand": "left"
+    },
+    {
+      "id": "s19",
+      "skill": "right",
+      "beats": 16,
+      "cue": "Right hand",
+      "phase": "practice",
+      "hand": "right"
+    },
+    {
+      "id": "s20",
+      "skill": "crossover",
+      "beats": 16,
+      "cue": "Switch hands",
+      "phase": "practice"
+    },
+    {
+      "id": "s21",
+      "skill": "forward_back",
+      "beats": 16,
+      "cue": "Two forward, two back",
+      "phase": "practice",
+      "hand": "right"
+    },
+    {
+      "id": "s22",
+      "skill": "forward_back",
+      "beats": 16,
+      "cue": "Two forward, two back",
+      "phase": "practice",
+      "hand": "left"
+    },
+    {
+      "id": "s23",
+      "skill": "jump_stop",
+      "beats": 8,
+      "cue": "Gather, jump stop, hold",
+      "phase": "practice",
+      "hand": "left"
+    },
+    {
+      "id": "s24",
+      "skill": "reset",
+      "beats": 4,
+      "cue": "Reset for a new drill",
+      "phase": "transition"
+    },
+    {
+      "id": "s25",
+      "skill": "left",
+      "beats": 8,
+      "cue": "Left hand",
+      "phase": "practice",
+      "hand": "left"
+    },
+    {
+      "id": "s26",
+      "skill": "right",
+      "beats": 8,
+      "cue": "Right hand",
+      "phase": "practice",
+      "hand": "right"
+    },
+    {
+      "id": "s27",
+      "skill": "crossover",
+      "beats": 8,
+      "cue": "Switch hands",
+      "phase": "practice"
+    },
+    {
+      "id": "s28",
+      "skill": "finish",
+      "beats": 4,
+      "cue": "Great work!",
+      "phase": "finish"
+    }
+  ]
+}
