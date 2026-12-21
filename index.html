@@ -7,8 +7,8 @@
     <meta name="description" content="A follow-along basketball lesson for beginners, played with a real ball.">
     <link rel="icon" href="data:,">
     <title>Dribble Quest</title>
-    <script type="module" crossorigin src="./assets/index-Cy33jxOs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C8X9l5ex.css">
+    <script type="module" crossorigin src="./assets/index-8Av_xLWi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5icrGpr.css">
   </head>
   <body data-mode="setup">
     <dialog id="roster" aria-labelledby="roster-heading">
@@ -90,8 +90,12 @@
           <div class="setup-actions">
             <button class="small-button" id="open-shot-board" type="button" aria-haspopup="dialog">Play PIG / HORSE</button>
             <button class="small-button" id="open-skill-board" type="button" aria-haspopup="dialog">Open Skills Lab</button>
+            <button class="small-button" id="open-world-game" type="button" aria-haspopup="dialog">Around the World</button>
+            <button class="small-button" id="open-bump-game" type="button" aria-haspopup="dialog">Bump / Knockout</button>
           </div>
           <p id="shot-save-state" role="status"></p>
+          <p id="court-game-saved" role="status"></p>
+          <button class="small-button" id="open-character" type="button" aria-haspopup="dialog">My Character <strong id="character-active-name"></strong></button>
           <p class="next-reward" id="next-reward">Finish one round to earn the Neon jersey.</p>
           <details class="family-playbook">
             <summary>Practice with a grown-up</summary>
@@ -209,6 +213,48 @@
           <p class="scene-footer" id="scene-footer"><span><i></i> Rear coach view</span><span>Left on screen is your left.</span></p>
         </section>
         <p id="announcement" class="sr-only" aria-live="polite"></p>
+        <dialog id="court-game" class="shop court-board" aria-labelledby="court-game-title">
+          <header><h2 id="court-game-title"></h2><form method="dialog"><button class="small-button">Back to setup</button></form></header>
+          <details><summary>How to play</summary><p id="court-game-rules"></p></details>
+          <form id="court-game-setup">
+            <label>Number of players <select id="court-game-count"></select></label>
+            <div class="court-fields" id="court-game-names"></div>
+            <div class="court-controls">
+              <button class="primary" type="submit">Start new game</button>
+              <button class="small-button" type="button" id="court-game-cancel">Cancel</button>
+            </div>
+          </form>
+          <section id="court-game-round" hidden>
+            <div aria-live="polite"><h3 id="court-game-turn"></h3><p id="court-game-info"></p></div>
+            <ul id="court-game-scores" aria-label="Player scores"></ul>
+            <p id="court-game-status" role="status"></p>
+            <div class="court-controls court-game-actions">
+              <button type="button" class="primary" data-court-shot="make" data-lane="0">Made it</button>
+              <button type="button" class="small-button court-miss" data-court-shot="miss" data-lane="0">Missed</button>
+              <button type="button" class="primary" data-court-shot="make" data-lane="1">Made it</button>
+              <button type="button" class="small-button court-miss" data-court-shot="miss" data-lane="1">Missed</button>
+              <button type="button" class="small-button" id="court-game-undo">Undo</button>
+              <button type="button" class="small-button" id="court-game-new">New game</button>
+            </div>
+            <button type="button" class="small-button" id="court-game-save">Save &amp; exit</button>
+          </section>
+        </dialog>
+        <dialog id="character-studio" class="shop court-board" aria-labelledby="character-title">
+          <header><div><h2 id="character-title">My Character</h2><p>Saved to the current player on this device</p></div></header>
+          <canvas id="character-view" width="400" height="250" aria-label="Character preview"></canvas>
+          <form id="character-form">
+            <label>Character nickname <input id="character-nickname" maxlength="24" autocomplete="off" placeholder="Give your character a name"></label>
+            <label>Character <select id="character-model"><option value="wardrobe">Coach from your wardrobe</option></select></label>
+            <div class="character-colors">
+              <label><input id="character-custom-trim" type="checkbox"> Custom jersey trim</label>
+              <label>Trim color <input id="character-trim" type="color" value="#ffd465"></label>
+            </div>
+            <div class="court-controls">
+              <button class="primary" type="submit">Save character</button>
+              <button class="small-button" type="button" id="character-cancel">Cancel</button>
+            </div>
+          </form>
+        </dialog>
         <dialog id="shot-board" class="shop court-board" aria-labelledby="shot-board-title">
           <header><div><h2 id="shot-board-title">PIG / HORSE</h2><p>Play with 2–6 people</p></div>
             <form method="dialog"><button class="small-button">Back to setup</button></form>
