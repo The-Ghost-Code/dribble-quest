@@ -7,8 +7,8 @@
     <meta name="description" content="A follow-along basketball lesson for beginners, played with a real ball.">
     <link rel="icon" href="data:,">
     <title>Dribble Quest</title>
-    <script type="module" crossorigin src="./assets/index-SKhOpe40.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-b-GLoJvz.css">
+    <script type="module" crossorigin src="./assets/index-BGIre3P_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-8XPGQNm5.css">
   </head>
   <body data-mode="setup">
     <dialog id="roster" aria-labelledby="roster-heading">
@@ -239,6 +239,17 @@
           <section id="shot-round" hidden>
             <ul id="shot-scores" aria-label="Letters earned"></ul>
             <div aria-live="polite"><h3 id="shot-turn"></h3><p id="shot-direction"></p></div>
+            <label id="shot-clock-setting">Shot clock
+              <select id="shot-clock-limit">
+                <option value="0">Off</option><option value="10">10 seconds</option>
+                <option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option>
+              </select>
+            </label>
+            <div id="shot-clock" hidden>
+              <div><strong id="shot-clock-time" role="timer" aria-label="Seconds remaining">00</strong><span id="shot-clock-status" role="status"></span></div>
+              <button id="shot-clock-toggle" type="button" class="small-button">Start clock</button>
+              <button id="shot-clock-reset" type="button" class="small-button">Reset clock</button>
+            </div>
             <div id="shot-letter-call" role="status"></div>
             <div class="shot-toggles">
               <button id="shot-music" type="button" class="small-button" aria-pressed="false">♫ Music off</button>
