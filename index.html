@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101e1a">
+    <meta name="description" content="A follow-along basketball lesson for beginners, played with a real ball.">
+    <link rel="icon" href="data:,">
+    <title>Dribble Quest</title>
+    <script type="module" crossorigin src="./assets/index-DgUenhHO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CChFfc03.css">
+  </head>
+  <body data-mode="setup">
+    <dialog id="roster" aria-labelledby="roster-heading">
+      <p class="team-brand">Dribble Quest</p>
+      <h2 id="roster-heading">Who’s playing?</h2>
+      <p>Enter a username to start training or pick up where you left off.</p>
+      <form id="player-entry">
+        <label for="username">Username</label>
+        <input id="username" name="username" maxlength="24" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="player-help player-error" placeholder="e.g. Rocket">
+        <p id="player-error" role="alert" hidden></p>
+        <button type="submit" class="primary">Continue</button>
+        <button type="button" class="small-button" id="cancel-player" hidden>Back to training</button>
+      </form>
+      <p id="player-help">Use the same username in this browser to find your gems and gear. A nickname works.</p>
+      <details id="legacy-players" hidden>
+        <summary>Find an older player</summary>
+        <div id="legacy-list"></div>
+      </details>
+    </dialog>
+    <div class="app">
+      <header class="bar">
+        <div class="wordmark"><span class="brand-mark" aria-hidden="true"><i></i></span> Dribble <strong>Quest</strong></div>
+        <div class="header-controls" id="live-controls" hidden>
+          <span class="timer" id="time" aria-label="Time remaining">0:36</span>
+          <button class="small-button" type="button" id="pause">Ⅱ <span>Pause</span></button>
+        </div>
+        <strong id="wallet" class="wallet">◆ 0 gems</strong><button class="small-button" id="edition" type="button">Switch player</button>
+      </header>
+
+      <main class="layout">
+        <section class="setup" id="setup" aria-labelledby="title">
+          <label class="lesson-picker" for="level"><span>Choose a level</span>
+            <select id="level">
+              <optgroup label="Adventures">
+                <option value="forest">1 · Rookie Forest</option>
+                <option value="canyon">2 · Crystal Canyon</option>
+                <option value="summit">3 · Lantern Summit</option>
+                <option value="harbor">4 · Hoop Harbor</option>
+                <option value="rooftop">5 · Rooftop Rally</option>
+                <option value="garden">6 · Garden Hoops</option>
+                <option value="neon">7 · Neon Switch</option><option value="stoplight">8 · Stoplight Jam</option>
+              </optgroup>
+              <optgroup label="Practice drills">
+                <option value="freeze">Freeze Frame · Shooting</option><option value="look">Eyes Up · Ball control</option>
+                <option value="jump">Jump Stop</option>
+                <option value="fakes">Basketball Fakes</option>
+                <option value="wall">Wall Shooting</option>
+                <option value="form">Form Shooting</option>
+                <option value="drive">Drive and Shoot</option>
+              </optgroup>
+            </select>
+          </label>
+          <h1 id="title">Rookie<br><em>Forest</em></h1>
+          <p class="intro" id="lesson-intro">Grab a basketball. Follow the coach’s hands and bounce your way to the forest gate.</p>
+          <ul class="lesson-details" aria-label="Lesson details">
+            <li id="lesson-time">36 seconds</li><li id="lesson-tempo">Follow along</li><li id="lesson-stance">Feet stay still</li>
+          </ul>
+          <p class="space-note" id="space-note">Find a flat, clear spot with room to bounce the ball on both sides.</p>
+          <label class="step-option" id="step-option" hidden><input type="checkbox" id="step" aria-describedby="space-note"> Use small forward and back steps</label>
+          <label class="step-option" id="wall-option" hidden><input type="checkbox" id="wall-mode" aria-describedby="space-note"> Foam ball and wall</label>
+          <details id="coach-check" class="family-playbook"><summary>What to watch for</summary><p id="coach-question"></p><p>Watch one rep together. After the round, let your player show you again.</p></details>
+          <button class="primary" type="button" id="start" disabled>Start adventure <span aria-hidden="true">▶</span></button>
+          <div class="setup-actions"><button type="button" class="small-button" id="quick-jam">Stoplight Jam · 5 gems</button>
+            <button class="small-button" type="button" id="music-preview" disabled>♪ Preview music</button>
+            <button class="small-button" type="button" id="jersey-toggle" aria-expanded="false" aria-controls="wardrobe">Jerseys &amp; coaches</button>
+            <button class="small-button shop-button" type="button" id="open-shop" aria-haspopup="dialog">Gem shop <span id="gem-balance">0 gems</span></button>
+          </div>
+          <p class="next-reward" id="next-reward">Finish one round to earn the Neon jersey.</p>
+          <details class="family-playbook">
+            <summary>Practice with a grown-up</summary>
+            <h3>Freeze-frame shooting</h3><p>Pick a close spot and take three shots together. First check your feet, then your hands. On the third shot, freeze your reach until the ball arrives. Let your child pick one cue for your shot.</p><p><a href="https://jr.nba.com/video/form-shooting-2-hands/" target="_blank" rel="noopener noreferrer">Watch Dale Ellis demonstrate hand placement ↗</a> · <a href="https://jr.nba.com/video/set-up-your-footwork-before-your-shot/" target="_blank" rel="noopener noreferrer">Watch the shooting footwork lesson ↗</a></p><button type="button" class="small-button" id="play-freeze">Play Freeze Frame</button><h3>Eyes up together</h3>
+            <p>Play one round and listen for your player to call the shapes. Then hold up one or two fingers while they bounce. Swap jobs and let them coach you.</p>
+            <button type="button" class="small-button" id="play-look">Play Eyes Up</button>
+            <h3>Pass to my hands</h3>
+            <p>Stand a few steps apart with a foam ball. Show two hands at chest height. Have your player step toward you and push the ball from their chest to your hands. Trade passes, then let them choose the target.</p>
+            <h3>High-five layup</h3>
+            <p>Start without a ball. Walk right foot, then left. Rise off the left foot for a gentle right-hand high five. Swap sides for a left-hand finish. In a small space, keep the takeoff foot on the floor and reach.</p>
+          </details>
+          <div class="wardrobe" id="wardrobe" hidden>
+            <p id="finish-count"></p>
+            <h2>Jerseys</h2>
+            <div id="jersey-list" class="jersey-list" aria-label="Jersey collection"></div>
+            <h2>Coaches</h2>
+            <div id="coach-list" class="jersey-list" aria-label="Coach collection"></div>
+          </div>
+          <details class="settings">
+            <summary>Sound &amp; motion</summary>
+            <div class="options">
+              <label><input type="checkbox" id="music" checked> Music</label>
+              <label><input type="checkbox" id="effects" checked> Bounce sounds</label>
+              <label class="track-picker" for="track">Soundtrack
+                <select id="track">
+                  <option value="shiny">Shiny Tech</option>
+                  <option value="sequel">Shiny Tech II</option>
+                  <option value="realizer">Realizer</option>
+                  <option value="cipher">Cipher</option>
+                  <option value="personal" disabled>My song</option><option value="trail">Trail Beat</option>
+                </select>
+              </label>
+              <label>My song for this session <input id="song-file" type="file" accept="audio/*"></label><small id="song-status" role="status"></small>
+              <label><input type="checkbox" id="voice" disabled> Device voice</label>
+              <label><input type="checkbox" id="reduced"> Reduced motion</label>
+              <small id="voice-note">Device voice uses an offline English voice when available.</small>
+              <small><a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener noreferrer">Music credits and licenses</a></small>
+            </div>
+          </details>
+        </section>
+
+        <section class="stage" id="stage" aria-label="Rookie Forest game">
+          <div class="view">
+            <canvas id="world" role="img" aria-label="A block-style basketball coach demonstrates the moves from behind"></canvas>
+            <div id="look-signal" class="look-signal" aria-hidden="true" hidden></div>
+            <div class="scene-label"><span class="diamond" aria-hidden="true"></span> <span id="scene-label">Rookie Forest</span></div>
+            <figure class="closeup" id="closeup" hidden>
+              <canvas id="demo-view" aria-hidden="true"></canvas>
+              <figcaption id="detail-caption">Front view · Same sides</figcaption>
+            </figure>
+            <div class="overlay" id="interruption" hidden>
+              <section class="panel" aria-labelledby="paused-title">
+                <h2 id="paused-title">On a break</h2>
+                <p>Pick up from the same beat.</p>
+                <button class="primary" type="button" id="resume">Resume <span aria-hidden="true">▶</span></button>
+                <div class="panel-actions">
+                  <button class="small-button" type="button" id="restart">Restart</button>
+                  <button class="small-button" type="button" id="exit">Exit to setup</button>
+                </div>
+              </section>
+            </div>
+            <div class="overlay" id="result" hidden>
+              <section class="panel" aria-labelledby="finish-title">
+                <div class="finish-icon" aria-hidden="true">✓</div>
+                <h2 id="finish-title" tabindex="-1">Forest gate reached!</h2>
+                <p id="finish-message">You finished the 36-second lesson.</p>
+                <p id="finish-gems" class="finish-gems" hidden>◆ +5 gems for finishing</p>
+                <div class="reward-card" id="reward-card" hidden>
+                  <span class="jersey-swatch" id="reward-swatch" aria-hidden="true"></span>
+                  <strong id="reward-title"></strong>
+                  <button class="small-button" id="wear-reward" type="button">Wear it</button>
+                </div>
+                <p id="finish-reward-note" hidden></p>
+                <button class="primary" type="button" id="replay">Play again <span aria-hidden="true">↻</span></button>
+                <div class="finish-actions">
+                  <button class="small-button" type="button" id="next-level" hidden>Try Crystal Canyon</button>
+                  <button class="small-button" type="button" id="back">Back to setup</button>
+                </div>
+              </section>
+            </div>
+            <div class="overlay" id="error" hidden>
+              <section class="panel" aria-labelledby="error-title">
+                <h2 id="error-title" tabindex="-1">Dribble Quest needs 3D graphics</h2>
+                <p id="error-message">Try a browser with WebGL 2 and graphics acceleration enabled.</p>
+                <button class="small-button" type="button" id="reload">Reload game</button>
+              </section>
+            </div>
+          </div>
+
+          <div id="hud" class="hud" hidden>
+            <div id="progress" class="progress" aria-hidden="true"></div>
+            <div class="cue-mark" aria-hidden="true"><span id="cue-mark"></span><small id="step-count" hidden></small></div>
+            <div class="cue">
+              <p id="rhythm-mode" class="rhythm-mode"></p>
+              <h2 id="cue-title"></h2>
+              <p id="cue-hint"></p>
+            </div>
+            <div class="beat-cues">
+              <div class="pips" aria-label="Four-beat count">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div class="next" id="preview">
+                <span>Up next</span>
+                <strong id="next-move"></strong>
+              </div>
+            </div>
+          </div>
+          <fieldset id="court-picker" class="court-picker">
+            <legend>Choose your court</legend>
+            <label><input type="radio" name="court" value="classic" checked><span aria-hidden="true">▦</span> Classic</label>
+            <label><input type="radio" name="court" value="cove"><span aria-hidden="true">❧</span> Creature Cove</label>
+            <label><input type="radio" name="court" value="stage"><span aria-hidden="true">✦</span> Starlight Stage</label>
+          </fieldset>
+          <p class="scene-footer" id="scene-footer"><span><i></i> Rear coach view</span><span>Left on screen is your left.</span></p>
+        </section>
+        <p id="announcement" class="sr-only" aria-live="polite"></p>
+        <dialog id="gem-shop" class="shop" aria-labelledby="shop-title">
+          <header><div><h2 id="shop-title">Gem shop</h2><p id="shop-balance">0 gems</p></div>
+            <form method="dialog"><button type="submit" class="small-button">Back to setup</button></form>
+          </header>
+          <figure id="fitting" hidden><canvas id="outfit-view" width="400" height="250" aria-label="Your player trying on the selected item"></canvas><figcaption id="try-name"></figcaption><button class="small-button" type="button" id="try-buy">Buy</button> <button class="small-button" type="button" id="turn-player">See back</button></figure><p class="shop-help">Earn 5 gems per adventure. Try on any item for free.</p>
+          <ul id="shop-items" class="shop-items"></ul>
+          <p id="shop-status" role="status"></p>
+        </dialog>
+      </main>
+    </div>
+  </body>
+</html>
