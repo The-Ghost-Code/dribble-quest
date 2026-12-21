@@ -7,8 +7,8 @@
     <meta name="description" content="A follow-along basketball lesson for beginners, played with a real ball.">
     <link rel="icon" href="data:,">
     <title>Dribble Quest</title>
-    <script type="module" crossorigin src="./assets/index-BGIre3P_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-8XPGQNm5.css">
+    <script type="module" crossorigin src="./assets/index-Cy33jxOs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C8X9l5ex.css">
   </head>
   <body data-mode="setup">
     <dialog id="roster" aria-labelledby="roster-heading">
@@ -91,6 +91,7 @@
             <button class="small-button" id="open-shot-board" type="button" aria-haspopup="dialog">Play PIG / HORSE</button>
             <button class="small-button" id="open-skill-board" type="button" aria-haspopup="dialog">Open Skills Lab</button>
           </div>
+          <p id="shot-save-state" role="status"></p>
           <p class="next-reward" id="next-reward">Finish one round to earn the Neon jersey.</p>
           <details class="family-playbook">
             <summary>Practice with a grown-up</summary>
@@ -250,6 +251,7 @@
               <button id="shot-clock-toggle" type="button" class="small-button">Start clock</button>
               <button id="shot-clock-reset" type="button" class="small-button">Reset clock</button>
             </div>
+            <label class="shot-clock-voice"><input id="shot-clock-voice" type="checkbox" checked> Speak countdown</label>
             <div id="shot-letter-call" role="status"></div>
             <div class="shot-toggles">
               <button id="shot-music" type="button" class="small-button" aria-pressed="false">♫ Music off</button>
@@ -259,6 +261,7 @@
               <button id="shot-made" type="button" class="primary" aria-keyshortcuts="M">✓ Made it</button><button id="shot-missed" type="button" class="small-button" aria-keyshortcuts="X">× Missed</button>
               <button id="shot-undo" type="button" class="small-button">Undo shot</button><button id="shot-edit" type="button" class="small-button">New game</button>
             </div>
+            <button id="shot-save" type="button" class="small-button">Save &amp; exit</button>
           </section>
         </dialog>
         <dialog id="skill-board" class="shop court-board" aria-labelledby="skill-board-title">
