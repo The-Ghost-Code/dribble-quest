@@ -7,8 +7,8 @@
     <meta name="description" content="A follow-along basketball lesson for beginners, played with a real ball.">
     <link rel="icon" href="data:,">
     <title>Dribble Quest</title>
-    <script type="module" crossorigin src="./assets/index-D1oRXvxK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D9Q8pixX.css">
+    <script type="module" crossorigin src="./assets/index-TGQiWtW4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DPUWHIFZ.css">
   </head>
   <body data-mode="setup">
     <dialog id="roster" aria-labelledby="roster-heading">
@@ -268,8 +268,48 @@
             </ol>
           </details>
           <form id="shot-setup">
+            <fieldset class="shot-word-presets">
+              <legend>Pick a built-in word</legend>
+              <div class="shot-word-group" role="group" aria-label="Classics">
+                <span aria-hidden="true">Classics</span>
+                <button type="button" class="small-button" aria-pressed="true">PIG</button>
+                <button type="button" class="small-button" aria-pressed="false">CAT</button>
+                <button type="button" class="small-button" aria-pressed="false">DOG</button>
+                <button type="button" class="small-button" aria-pressed="false">HORSE</button>
+                <button type="button" class="small-button" aria-pressed="false">HOOPS</button>
+                <button type="button" class="small-button" aria-pressed="false">BASKET</button>
+              </div>
+              <div class="shot-word-group" role="group" aria-label="Minecraft">
+                <span aria-hidden="true">Minecraft</span>
+                <button type="button" class="small-button" aria-pressed="false">MINECRAFT</button>
+                <button type="button" class="small-button" aria-pressed="false">STEVE</button>
+                <button type="button" class="small-button" aria-pressed="false">ALEX</button>
+                <button type="button" class="small-button" aria-pressed="false">CREEPER</button>
+                <button type="button" class="small-button" aria-pressed="false">ENDERMAN</button>
+              </div>
+              <div class="shot-word-group" role="group" aria-label="Pokémon">
+                <span aria-hidden="true">Pokémon</span>
+                <button type="button" class="small-button" aria-pressed="false">PIKACHU</button>
+                <button type="button" class="small-button" aria-pressed="false">EEVEE</button>
+                <button type="button" class="small-button" aria-pressed="false">GRENINJA</button>
+                <button type="button" class="small-button" aria-pressed="false">CHARMANDER</button>
+                <button type="button" class="small-button" aria-pressed="false">MEW</button>
+              </div>
+              <div class="shot-word-group" role="group" aria-label="Basketball">
+                <span aria-hidden="true">Basketball</span>
+                <button type="button" class="small-button" aria-pressed="false">DAME</button>
+                <button type="button" class="small-button" aria-pressed="false">JORDAN</button>
+                <button type="button" class="small-button" aria-pressed="false">JAMES</button>
+                <button type="button" class="small-button" aria-pressed="false">CURRY</button>
+              </div>
+              <div class="shot-word-group" role="group" aria-label="Bluey">
+                <span aria-hidden="true">Bluey</span>
+                <button type="button" class="small-button" aria-pressed="false">BLUEY</button>
+                <button type="button" class="small-button" aria-pressed="false">BINGO</button>
+              </div>
+            </fieldset>
             <div class="court-fields">
-              <label>Game word <input id="shot-word" name="word" maxlength="10" value="PIG" required autocomplete="off"></label>
+              <label>Game word (or type your own) <input id="shot-word" name="word" maxlength="10" value="PIG" required autocomplete="off"></label>
               <label>Players <select id="shot-count"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
             </div>
             <div id="shot-names" class="court-fields"></div>
