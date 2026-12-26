@@ -7,8 +7,8 @@
     <meta name="description" content="A follow-along basketball lesson for beginners, played with a real ball.">
     <link rel="icon" href="data:,">
     <title>Dribble Quest</title>
-    <script type="module" crossorigin src="./assets/index-DOIHVcVI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DPUWHIFZ.css">
+    <script type="module" crossorigin src="./assets/index-D8TysQCH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-vwOlerGx.css">
   </head>
   <body data-mode="setup">
     <dialog id="roster" aria-labelledby="roster-heading">
@@ -219,6 +219,25 @@
           <form id="court-game-setup">
             <label>Number of players <select id="court-game-count"></select></label>
             <div class="court-fields" id="court-game-names"></div>
+            <fieldset id="world-settings">
+              <legend>Shot route</legend>
+              <div class="court-fields">
+                <label>Distance <select id="world-distance" name="distance">
+                  <option value="2">2-point shots</option>
+                  <option value="3">3-point shots</option>
+                </select></label>
+                <label>Direction <select id="world-direction" name="direction">
+                  <option value="out">One way</option>
+                  <option value="back">Out and back</option>
+                </select></label>
+              </div>
+              <label class="world-lay-ins"><input id="world-lay-ins" type="checkbox" name="layIns"> Start and finish the arc with lay-ins</label>
+              <label>Miss rule <select id="world-miss-rule" name="missRule">
+                <option value="stay">One shot · Keep your spot</option>
+                <option value="retry">Two shots · Reset after two misses</option>
+              </select></label>
+              <p id="world-preview"></p>
+            </fieldset>
             <div class="court-controls">
               <button class="primary" type="submit">Start new game</button>
               <button class="small-button" type="button" id="court-game-cancel">Cancel</button>
@@ -226,8 +245,9 @@
           </form>
           <section id="court-game-round" hidden>
             <div aria-live="polite"><h3 id="court-game-turn"></h3><p id="court-game-info"></p></div>
-            <ul id="court-game-scores" aria-label="Player scores"></ul>
+            <canvas id="world-map" width="800" height="420" role="img"></canvas>
             <p id="court-game-status" role="status"></p>
+            <ul id="court-game-scores" aria-label="Player scores"></ul>
             <div class="court-controls court-game-actions">
               <button type="button" class="primary" data-court-shot="make" data-lane="0">Made it</button>
               <button type="button" class="small-button court-miss" data-court-shot="miss" data-lane="0">Missed</button>
@@ -267,7 +287,23 @@
               <li>When a player spells the word, they’re out. Last player in wins.</li>
             </ol>
           </details>
-          <form id="shot-setup">
+          <section id="shot-picker">
+            <button id="shot-new" type="button" class="primary">New game</button>
+            <p id="shot-storage-status" role="status"></p>
+            <h3>Saved games</h3>
+            <div id="shot-saves"></div>
+            <h3>Game history</h3>
+            <div id="shot-results"></div>
+            <button id="shot-clear" type="button" class="small-button">Clear history</button>
+            <div id="shot-confirm" hidden>
+              <p>Clear all finished games? Your saved games will stay.</p>
+              <div class="court-controls">
+                <button id="shot-keep" type="button" class="small-button">Cancel</button>
+                <button id="shot-delete" type="button" class="small-button">Clear finished games</button>
+              </div>
+            </div>
+          </section>
+          <form id="shot-setup" hidden>
             <fieldset class="shot-word-presets">
               <legend>Pick a built-in word</legend>
               <div class="shot-word-group" role="group" aria-label="Classics">
@@ -354,7 +390,10 @@
               <button id="shot-made" type="button" class="primary" aria-keyshortcuts="M">✓ Made it</button><button id="shot-missed" type="button" class="small-button" aria-keyshortcuts="X">× Missed</button>
               <button id="shot-undo" type="button" class="small-button">Undo shot</button><button id="shot-edit" type="button" class="small-button">New game</button>
             </div>
-            <button id="shot-save" type="button" class="small-button">Save &amp; exit</button>
+            <div class="court-controls">
+              <button id="shot-games" type="button" class="small-button">All games</button>
+              <button id="shot-save" type="button" class="small-button">Save &amp; exit</button>
+            </div>
           </section>
         </dialog>
         <dialog id="skill-board" class="shop court-board" aria-labelledby="skill-board-title">
