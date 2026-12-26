@@ -6,48 +6,143 @@
     <meta name="theme-color" content="#101e1a">
     <meta name="description" content="A follow-along basketball lesson for beginners, played with a real ball.">
     <link rel="icon" href="data:,">
-    <title>Dribble Quest · Rookie Forest</title>
+    <title>Dribble Quest</title>
   </head>
   <body data-mode="setup">
+    <dialog id="roster" aria-labelledby="roster-heading">
+      <p class="team-brand">Dribble Quest</p>
+      <h2 id="roster-heading">Who’s playing?</h2>
+      <p>Enter a username to start training or pick up where you left off.</p>
+      <form id="player-entry">
+        <label for="username">Username</label>
+        <input id="username" name="username" maxlength="24" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="player-help player-error" placeholder="e.g. Rocket">
+        <p id="player-error" role="alert" hidden></p>
+        <button type="submit" class="primary">Continue</button>
+        <button type="button" class="small-button" id="cancel-player" hidden>Back to training</button>
+      </form>
+      <p id="player-help">Use the same username in this browser to find your gems and gear. A nickname works.</p>
+      <details id="legacy-players" hidden>
+        <summary>Find an older player</summary>
+        <div id="legacy-list"></div>
+      </details>
+    </dialog>
     <div class="app">
       <header class="bar">
         <div class="wordmark"><span class="brand-mark" aria-hidden="true"><i></i></span> Dribble <strong>Quest</strong></div>
         <div class="header-controls" id="live-controls" hidden>
-          <span class="timer" id="time" aria-label="Time remaining">0:45</span>
+          <span class="timer" id="time" aria-label="Time remaining">0:36</span>
           <button class="small-button" type="button" id="pause">Ⅱ <span>Pause</span></button>
         </div>
-        <span class="edition" id="edition">Basketball practice</span>
+        <strong id="wallet" class="wallet">◆ 0 gems</strong><button class="small-button" id="edition" type="button">Switch player</button>
       </header>
 
       <main class="layout">
         <section class="setup" id="setup" aria-labelledby="title">
-          <p class="eyebrow"><span class="diamond" aria-hidden="true"></span> Your first adventure</p>
+          <label class="lesson-picker" for="level"><span>Choose a level</span>
+            <select id="level">
+              <optgroup label="Adventures">
+                <option value="forest">1 · Rookie Forest</option>
+                <option value="canyon">2 · Crystal Canyon</option>
+                <option value="summit">3 · Lantern Summit</option>
+                <option value="harbor">4 · Hoop Harbor</option>
+                <option value="rooftop">5 · Rooftop Rally</option>
+                <option value="garden">6 · Garden Hoops</option>
+                <option value="neon">7 · Neon Switch</option><option value="stoplight">8 · Stoplight Jam</option>
+              </optgroup>
+              <optgroup label="Practice drills">
+                <option value="freeze">Freeze Frame · Shooting</option><option value="look">Eyes Up · Numbers</option>
+                <option value="between">Tunnel Challenge · Between the legs</option>
+                <option value="behind">Behind-the-Back Switch</option>
+                <option value="wallBounce">Wall Bounce Pass</option>
+                <option value="chestPass">Chest Pass</option>
+                <option value="overheadPass">Overhead Pass</option>
+                <option value="oneHandPass">One-Hand Bounce Pass</option>
+                <option value="coneShot">Cone Turn &amp; Shoot</option>
+                <option value="coneCurlShot">Curl, Catch &amp; Shoot</option>
+                <option value="coneLine">Cone Line Out and Back</option>
+                <option value="coneGates">Two-Cone Gates</option>
+                <option value="jump">Jump Stop</option>
+                <option value="fakes">Basketball Fakes</option>
+                <option value="wall">Wall Shooting</option>
+                <option value="form">Form Shooting</option>
+                <option value="drive">Drive and Shoot</option>
+              </optgroup>
+            </select>
+          </label>
           <h1 id="title">Rookie<br><em>Forest</em></h1>
-          <p class="intro">Grab a basketball. Follow the coach’s hands and bounce your way to the forest gate.</p>
+          <p class="intro" id="lesson-intro">Grab a basketball. Follow the coach’s hands and bounce your way to the forest gate.</p>
           <ul class="lesson-details" aria-label="Lesson details">
-            <li>45 seconds</li><li>Beginner</li><li>Feet stay still</li>
+            <li id="lesson-time">36 seconds</li><li id="lesson-tempo">Follow along</li><li id="lesson-stance">Feet stay still</li>
           </ul>
-          <p class="space-note">Find a flat, clear spot with room to bounce the ball on both sides.</p>
+          <p class="space-note" id="space-note">Find a flat, clear spot with room to bounce the ball on both sides.</p>
+          <label class="step-option" id="step-option" hidden><input type="checkbox" id="step" aria-describedby="space-note"> Use small forward and back steps</label>
+          <label class="step-option" id="wall-option" hidden><input type="checkbox" id="wall-mode" aria-describedby="space-note"> Foam ball and wall</label>
+          <div id="numbers-prize" class="drill-prize" hidden><span class="prize-swatch" id="drill-prize-mark" aria-hidden="true">04</span><div><strong id="drill-prize-title">Number Scout Jersey</strong><p id="numbers-prize-status">Finish one Eyes Up round to unlock it.</p></div><button class="small-button" type="button" id="preview-number-prize">Try it on</button></div>
+          <details id="coach-check" class="family-playbook"><summary>What to watch for</summary><p id="coach-question"></p><p>Watch one rep together. After the round, let your player show you again.</p></details>
           <button class="primary" type="button" id="start" disabled>Start adventure <span aria-hidden="true">▶</span></button>
+          <div class="setup-actions"><button type="button" class="small-button" id="quick-jam">Stoplight Jam · 5 gems</button>
+            <button class="small-button" type="button" id="music-preview" disabled>♪ Preview music</button>
+            <button class="small-button" type="button" id="jersey-toggle" aria-expanded="false" aria-controls="wardrobe">Jerseys &amp; coaches</button>
+            <button class="small-button shop-button" type="button" id="open-shop" aria-haspopup="dialog">Gem shop <span id="gem-balance">0 gems</span></button>
+          </div>
+          <div class="setup-actions">
+            <button class="small-button" id="open-shot-board" type="button" aria-haspopup="dialog">Play PIG / HORSE</button>
+            <button class="small-button" id="open-skill-board" type="button" aria-haspopup="dialog">Open Skills Lab</button>
+            <button class="small-button" id="open-world-game" type="button" aria-haspopup="dialog">Around the World</button>
+            <button class="small-button" id="open-bump-game" type="button" aria-haspopup="dialog">Bump / Knockout</button>
+          </div>
+          <p id="shot-save-state" role="status"></p>
+          <p id="court-game-saved" role="status"></p>
+          <button class="small-button" id="open-character" type="button" aria-haspopup="dialog">My Character <strong id="character-active-name"></strong></button>
+          <p class="next-reward" id="next-reward">Finish one round to earn the Neon jersey.</p>
+          <details class="family-playbook">
+            <summary>Practice with a grown-up</summary>
+            <h3>Freeze-frame shooting</h3><p>Pick a close spot and take three shots together. First check your feet, then your hands. On the third shot, freeze your reach until the ball arrives. Let your child pick one cue for your shot.</p><p><a href="https://jr.nba.com/video/form-shooting-2-hands/" target="_blank" rel="noopener noreferrer">Watch Dale Ellis demonstrate hand placement ↗</a> · <a href="https://jr.nba.com/video/set-up-your-footwork-before-your-shot/" target="_blank" rel="noopener noreferrer">Watch the shooting footwork lesson ↗</a></p><button type="button" class="small-button" id="play-freeze">Play Freeze Frame</button><h3>Eyes up together</h3>
+            <p>Play one round and listen for your player to call the numbers. Then hold up one or two fingers while they bounce. Swap jobs and let them coach you.</p>
+            <button type="button" class="small-button" id="play-look">View Eyes Up &amp; its prize</button>
+            <h3>Pass to my hands</h3>
+            <p>Stand a few steps apart with a foam ball. Show two hands at chest height. Have your player step toward you and push the ball from their chest to your hands. Trade passes, then let them choose the target.</p>
+            <h3>High-five layup</h3>
+            <p>Start without a ball. Walk right foot, then left. Rise off the left foot for a gentle right-hand high five. Swap sides for a left-hand finish. In a small space, keep the takeoff foot on the floor and reach.</p>
+          </details>
+          <div class="wardrobe" id="wardrobe" hidden>
+            <p id="finish-count"></p>
+            <h2>Jerseys</h2>
+            <div id="jersey-list" class="jersey-list" aria-label="Jersey collection"></div>
+            <h2>Coaches</h2>
+            <div id="coach-list" class="jersey-list" aria-label="Coach collection"></div>
+          </div>
           <details class="settings">
             <summary>Sound &amp; motion</summary>
             <div class="options">
               <label><input type="checkbox" id="music" checked> Music</label>
               <label><input type="checkbox" id="effects" checked> Bounce sounds</label>
+              <label class="track-picker" for="track">Soundtrack
+                <select id="track">
+                  <option value="shiny">Shiny Tech</option>
+                  <option value="sequel">Shiny Tech II</option>
+                  <option value="realizer">Realizer</option>
+                  <option value="cipher">Cipher</option>
+                  <option value="personal" disabled>My song</option><option value="trail">Trail Beat</option>
+                </select>
+              </label>
+              <label>My song for this session <input id="song-file" type="file" accept="audio/*"></label><small id="song-status" role="status"></small>
               <label><input type="checkbox" id="voice" disabled> Device voice</label>
               <label><input type="checkbox" id="reduced"> Reduced motion</label>
               <small id="voice-note">Device voice uses an offline English voice when available.</small>
+              <small><a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener noreferrer">Music credits and licenses</a></small>
             </div>
           </details>
         </section>
 
-        <section class="stage" aria-label="Rookie Forest game">
+        <section class="stage" id="stage" aria-label="Rookie Forest game">
           <div class="view">
             <canvas id="world" role="img" aria-label="A block-style basketball coach demonstrates the moves from behind"></canvas>
-            <div class="scene-label" id="scene-label"><span class="diamond" aria-hidden="true"></span> Rookie Forest</div>
+            <div id="look-signal" class="look-signal" aria-hidden="true" hidden></div>
+            <div class="scene-label"><span class="diamond" aria-hidden="true"></span> <span id="scene-label">Rookie Forest</span></div>
             <figure class="closeup" id="closeup" hidden>
               <canvas id="demo-view" aria-hidden="true"></canvas>
-              <figcaption>Front view · Same sides</figcaption>
+              <figcaption id="detail-caption">Front view · Same sides</figcaption>
             </figure>
             <div class="overlay" id="interruption" hidden>
               <section class="panel" aria-labelledby="paused-title">
@@ -64,14 +159,25 @@
               <section class="panel" aria-labelledby="finish-title">
                 <div class="finish-icon" aria-hidden="true">✓</div>
                 <h2 id="finish-title" tabindex="-1">Forest gate reached!</h2>
-                <p>You finished the 45-second lesson.</p>
+                <p id="finish-message">You finished the 36-second lesson.</p>
+                <div id="numbers-earned" class="drill-prize" hidden><strong id="drill-prize-earned-title"></strong><button class="small-button" type="button" id="wear-number-prize">Wear it</button></div>
+                <p id="finish-gems" class="finish-gems" hidden>◆ +5 gems for finishing</p>
+                <div class="reward-card" id="reward-card" hidden>
+                  <span class="jersey-swatch" id="reward-swatch" aria-hidden="true"></span>
+                  <strong id="reward-title"></strong>
+                  <button class="small-button" id="wear-reward" type="button">Wear it</button>
+                </div>
+                <p id="finish-reward-note" hidden></p>
                 <button class="primary" type="button" id="replay">Play again <span aria-hidden="true">↻</span></button>
-                <button class="small-button" type="button" id="back">Back to setup</button>
+                <div class="finish-actions">
+                  <button class="small-button" type="button" id="next-level" hidden>Try Crystal Canyon</button>
+                  <button class="small-button" type="button" id="back">Back to setup</button>
+                </div>
               </section>
             </div>
             <div class="overlay" id="error" hidden>
               <section class="panel" aria-labelledby="error-title">
-                <h2 id="error-title" tabindex="-1">Rookie Forest needs 3D graphics</h2>
+                <h2 id="error-title" tabindex="-1">Dribble Quest needs 3D graphics</h2>
                 <p id="error-message">Try a browser with WebGL 2 and graphics acceleration enabled.</p>
                 <button class="small-button" type="button" id="reload">Reload game</button>
               </section>
@@ -80,8 +186,9 @@
 
           <div id="hud" class="hud" hidden>
             <div id="progress" class="progress" aria-hidden="true"></div>
-            <div class="cue-mark" id="cue-mark" aria-hidden="true"></div>
+            <div class="cue-mark" aria-hidden="true"><span id="cue-mark"></span><small id="step-count" hidden></small></div>
             <div class="cue">
+              <p id="rhythm-mode" class="rhythm-mode"></p>
               <h2 id="cue-title"></h2>
               <p id="cue-hint"></p>
             </div>
@@ -95,9 +202,222 @@
               </div>
             </div>
           </div>
+          <fieldset id="court-picker" class="court-picker">
+            <legend>Choose your court</legend>
+            <label><input type="radio" name="court" value="classic" checked><span aria-hidden="true">▦</span> Classic</label>
+            <label><input type="radio" name="court" value="cove"><span aria-hidden="true">❧</span> Creature Cove</label>
+            <label><input type="radio" name="court" value="stage"><span aria-hidden="true">✦</span> Starlight Stage</label>
+          </fieldset>
           <p class="scene-footer" id="scene-footer"><span><i></i> Rear coach view</span><span>Left on screen is your left.</span></p>
         </section>
         <p id="announcement" class="sr-only" aria-live="polite"></p>
+        <dialog id="court-game" class="shop court-board" aria-labelledby="court-game-title">
+          <header><h2 id="court-game-title"></h2><form method="dialog"><button class="small-button">Back to setup</button></form></header>
+          <details><summary>How to play</summary><p id="court-game-rules"></p></details>
+          <form id="court-game-setup">
+            <label>Number of players <select id="court-game-count"></select></label>
+            <div class="court-fields" id="court-game-names"></div>
+            <fieldset id="world-settings">
+              <legend>Shot route</legend>
+              <div class="court-fields">
+                <label>Distance <select id="world-distance" name="distance">
+                  <option value="2">2-point shots</option>
+                  <option value="3">3-point shots</option>
+                </select></label>
+                <label>Direction <select id="world-direction" name="direction">
+                  <option value="out">One way</option>
+                  <option value="back">Out and back</option>
+                </select></label>
+              </div>
+              <label class="world-lay-ins"><input id="world-lay-ins" type="checkbox" name="layIns"> Start and finish the arc with lay-ins</label>
+              <label>Miss rule <select id="world-miss-rule" name="missRule">
+                <option value="stay">One shot · Keep your spot</option>
+                <option value="retry">Two shots · Reset after two misses</option>
+              </select></label>
+              <p id="world-preview"></p>
+            </fieldset>
+            <div class="court-controls">
+              <button class="primary" type="submit">Start new game</button>
+              <button class="small-button" type="button" id="court-game-cancel">Cancel</button>
+            </div>
+          </form>
+          <section id="court-game-round" hidden>
+            <div aria-live="polite"><h3 id="court-game-turn"></h3><p id="court-game-info"></p></div>
+            <canvas id="world-map" width="800" height="420" role="img"></canvas>
+            <p id="court-game-status" role="status"></p>
+            <ul id="court-game-scores" aria-label="Player scores"></ul>
+            <div class="court-controls court-game-actions">
+              <button type="button" class="primary" data-court-shot="make" data-lane="0">Made it</button>
+              <button type="button" class="small-button court-miss" data-court-shot="miss" data-lane="0">Missed</button>
+              <button type="button" class="primary" data-court-shot="make" data-lane="1">Made it</button>
+              <button type="button" class="small-button court-miss" data-court-shot="miss" data-lane="1">Missed</button>
+              <button type="button" class="small-button" id="court-game-undo">Undo</button>
+              <button type="button" class="small-button" id="court-game-new">New game</button>
+            </div>
+            <button type="button" class="small-button" id="court-game-save">Save &amp; exit</button>
+          </section>
+        </dialog>
+        <dialog id="character-studio" class="shop court-board" aria-labelledby="character-title">
+          <header><div><h2 id="character-title">My Character</h2><p>Saved to the current player on this device</p></div></header>
+          <canvas id="character-view" width="400" height="250" aria-label="Character preview"></canvas>
+          <form id="character-form">
+            <label>Character nickname <input id="character-nickname" maxlength="24" autocomplete="off" placeholder="Give your character a name"></label>
+            <label>Character <select id="character-model"><option value="wardrobe">Coach from your wardrobe</option></select></label>
+            <div class="character-colors">
+              <label><input id="character-custom-trim" type="checkbox"> Custom jersey trim</label>
+              <label>Trim color <input id="character-trim" type="color" value="#ffd465"></label>
+            </div>
+            <div class="court-controls">
+              <button class="primary" type="submit">Save character</button>
+              <button class="small-button" type="button" id="character-cancel">Cancel</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="shot-board" class="shop court-board" aria-labelledby="shot-board-title">
+          <header><div><h2 id="shot-board-title">PIG / HORSE</h2><p>Play with 2–6 people</p></div>
+            <form method="dialog"><button class="small-button">Back to setup</button></form>
+          </header>
+          <details><summary>How to play</summary>
+            <ol>
+              <li>The first shooter picks a shot. If they miss, the next player picks a new shot.</li>
+              <li>If they make it, each other player copies the same shot. A miss earns the next letter in your word.</li>
+              <li>On the last letter, use the rule you picked. In Prove it, the original shooter has to make the shot again. In One more try, the matching player gets a second attempt.</li>
+              <li>When a player spells the word, they’re out. Last player in wins.</li>
+            </ol>
+          </details>
+          <section id="shot-picker">
+            <button id="shot-new" type="button" class="primary">New game</button>
+            <p id="shot-storage-status" role="status"></p>
+            <h3>Saved games</h3>
+            <div id="shot-saves"></div>
+            <h3>Game history</h3>
+            <div id="shot-results"></div>
+            <button id="shot-clear" type="button" class="small-button">Clear history</button>
+            <div id="shot-confirm" hidden>
+              <p>Clear all finished games? Your saved games will stay.</p>
+              <div class="court-controls">
+                <button id="shot-keep" type="button" class="small-button">Cancel</button>
+                <button id="shot-delete" type="button" class="small-button">Clear finished games</button>
+              </div>
+            </div>
+          </section>
+          <form id="shot-setup" hidden>
+            <fieldset class="shot-word-presets">
+              <legend>Pick a built-in word</legend>
+              <div class="shot-word-group" role="group" aria-label="Classics">
+                <span aria-hidden="true">Classics</span>
+                <button type="button" class="small-button" aria-pressed="true">PIG</button>
+                <button type="button" class="small-button" aria-pressed="false">CAT</button>
+                <button type="button" class="small-button" aria-pressed="false">DOG</button>
+                <button type="button" class="small-button" aria-pressed="false">HORSE</button>
+                <button type="button" class="small-button" aria-pressed="false">HOOPS</button>
+                <button type="button" class="small-button" aria-pressed="false">BASKET</button>
+              </div>
+              <div class="shot-word-group" role="group" aria-label="Minecraft">
+                <span aria-hidden="true">Minecraft</span>
+                <button type="button" class="small-button" aria-pressed="false">MINECRAFT</button>
+                <button type="button" class="small-button" aria-pressed="false">STEVE</button>
+                <button type="button" class="small-button" aria-pressed="false">ALEX</button>
+                <button type="button" class="small-button" aria-pressed="false">CREEPER</button>
+                <button type="button" class="small-button" aria-pressed="false">ENDERMAN</button>
+              </div>
+              <div class="shot-word-group" role="group" aria-label="Pokémon">
+                <span aria-hidden="true">Pokémon</span>
+                <button type="button" class="small-button" aria-pressed="false">PIKACHU</button>
+                <button type="button" class="small-button" aria-pressed="false">EEVEE</button>
+                <button type="button" class="small-button" aria-pressed="false">GRENINJA</button>
+                <button type="button" class="small-button" aria-pressed="false">CHARMANDER</button>
+                <button type="button" class="small-button" aria-pressed="false">MEW</button>
+              </div>
+              <div class="shot-word-group" role="group" aria-label="Basketball">
+                <span aria-hidden="true">Basketball</span>
+                <button type="button" class="small-button" aria-pressed="false">DAME</button>
+                <button type="button" class="small-button" aria-pressed="false">JORDAN</button>
+                <button type="button" class="small-button" aria-pressed="false">JAMES</button>
+                <button type="button" class="small-button" aria-pressed="false">CURRY</button>
+              </div>
+              <div class="shot-word-group" role="group" aria-label="Bluey">
+                <span aria-hidden="true">Bluey</span>
+                <button type="button" class="small-button" aria-pressed="false">BLUEY</button>
+                <button type="button" class="small-button" aria-pressed="false">BINGO</button>
+              </div>
+            </fieldset>
+            <div class="court-fields">
+              <label>Game word (or type your own) <input id="shot-word" name="word" maxlength="10" value="PIG" required autocomplete="off"></label>
+              <label>Players <select id="shot-count"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            </div>
+            <div id="shot-names" class="court-fields"></div>
+            <label>Final-letter rule
+              <select id="shot-rule" name="rule">
+                <option value="prove">Prove it · Original shooter goes again</option>
+                <option value="retry">One more try · Matching player goes again</option>
+                <option value="straight">Straight out · Last letter ends it</option>
+              </select>
+            </label>
+            <p id="shot-error" role="alert"></p>
+            <div class="court-controls"><button class="primary" type="submit">Start new game</button><button id="shot-cancel-edit" type="button" class="small-button">Cancel</button></div>
+          </form>
+          <section id="shot-round" hidden>
+            <ul id="shot-scores" aria-label="Letters earned"></ul>
+            <div aria-live="polite"><h3 id="shot-turn"></h3><p id="shot-direction"></p></div>
+            <div class="pig-game-clock">
+              <div><span>Game clock</span><strong id="pig-game-time" role="timer">0:00</strong><small id="pig-game-time-note" role="status"></small></div>
+              <label>Mode <select id="pig-game-time-limit">
+                <option value="0">Count up</option><option value="180">3-minute game</option><option value="300">5-minute game</option><option value="600">10-minute game</option>
+              </select></label>
+              <button type="button" class="small-button" id="pig-game-time-toggle">Pause game clock</button>
+            </div>
+            <label id="shot-clock-setting">Shot clock
+              <select id="shot-clock-limit">
+                <option value="0">Off</option><option value="10">10 seconds</option>
+                <option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option>
+              </select>
+            </label>
+            <div id="shot-clock" hidden>
+              <div><strong id="shot-clock-time" role="timer" aria-label="Seconds remaining">00</strong><span id="shot-clock-status" role="status"></span></div>
+              <button id="shot-clock-toggle" type="button" class="small-button">Start clock</button>
+              <button id="shot-clock-reset" type="button" class="small-button">Reset clock</button>
+            </div>
+            <label class="shot-clock-voice"><input id="shot-clock-voice" type="checkbox" checked> Speak countdown</label>
+            <div id="shot-letter-call" role="status"></div>
+            <div class="shot-toggles">
+              <button id="shot-music" type="button" class="small-button" aria-pressed="false">♫ Music off</button>
+              <label><input id="shot-voice" type="checkbox" checked> Read letters aloud</label>
+            </div>
+            <div class="court-controls shot-actions">
+              <button id="shot-made" type="button" class="primary" aria-keyshortcuts="M">✓ Made it</button><button id="shot-missed" type="button" class="small-button" aria-keyshortcuts="X">× Missed</button>
+              <button id="shot-undo" type="button" class="small-button">Undo shot</button><button id="shot-edit" type="button" class="small-button">New game</button>
+            </div>
+            <div class="court-controls">
+              <button id="shot-games" type="button" class="small-button">All games</button>
+              <button id="shot-save" type="button" class="small-button">Save &amp; exit</button>
+            </div>
+          </section>
+        </dialog>
+        <dialog id="skill-board" class="shop court-board" aria-labelledby="skill-board-title">
+          <header><div><h2 id="skill-board-title">Skills Lab</h2><p>Practice with a real ball</p></div>
+            <form method="dialog"><button class="small-button">Back to setup</button></form>
+          </header>
+          <label>Choose a challenge <select id="skill-picker"></select></label>
+          <article class="skill-card">
+            <small id="skill-group"></small><h3 id="skill-name"></h3>
+            <p id="skill-setup"></p><p id="skill-play"></p><p id="skill-check"></p>
+            <button id="play-coached-skill" type="button" class="small-button" hidden>See coached drill and prize</button>
+            <a id="skill-video" target="_blank" rel="noopener noreferrer">Open the coaching guide</a>
+          </article>
+          <div id="skill-counter">
+            <strong id="skill-points" aria-live="polite"></strong>
+            <div class="court-controls"><button id="skill-point" class="primary" type="button">Count one rep</button><button id="skill-minus" class="small-button" type="button">Undo</button><button id="skill-reset" class="small-button" type="button">Reset</button></div>
+          </div>
+        </dialog>
+        <dialog id="gem-shop" class="shop" aria-labelledby="shop-title">
+          <header><div><h2 id="shop-title">Gem shop</h2><p id="shop-balance">0 gems</p></div>
+            <form method="dialog"><button type="submit" class="small-button">Back to setup</button></form>
+          </header>
+          <figure id="fitting" hidden><canvas id="outfit-view" width="400" height="250" aria-label="Your player trying on the selected item"></canvas><figcaption id="try-name"></figcaption><button class="small-button" type="button" id="try-buy">Buy</button> <button class="small-button" type="button" id="turn-player">See back</button></figure><p class="shop-help">Earn 5 gems per adventure. Try on any item for free.</p>
+          <ul id="shop-items" class="shop-items"></ul>
+          <p id="shop-status" role="status"></p>
+        </dialog>
       </main>
     </div>
     <script type="module" src="/src/main.ts"></script>

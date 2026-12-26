@@ -19,6 +19,7 @@ Build a basketball tutorial/training experience for a six-year-old. Minecraft-in
 - Accessibility: visible control labels, keyboard access, pause, clear contrast, cues independent of color/audio, responsive phone/TV layouts, reduced-motion or stationary option.
 - Test actual browser behavior as well as static syntax. Follow docs/TEST_PLAN.md; report exact environments and untested devices. Do not claim a physical-device test without one.
 - Document commands, known issues, decisions and tradeoffs in README or a concise changelog as work progresses. Avoid broad rewrites unrelated to the milestone.
+- Keep `DRIBBLE_QUEST_WISHLIST.md` current when the family gives feedback. Record what is playable and what still needs work. For optional dribble moves, show a slow demonstration on both sides before the follow-along reps, and show the reward before the round.
 
 ## Definition of done for each milestone
 

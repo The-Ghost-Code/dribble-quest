@@ -2,6 +2,8 @@
 
 ## Technical decision
 
+The HomeHub-hosted build supplies a parent-selected child and a storage adapter for adventure progress, unlocks and character settings. Standalone play continues to use its existing player picker and browser storage. HomeHub opens a separate save per child, and the game reads that save before initializing the scene.
+
 Keep browser deployment. HTML is the application shell, JavaScript/TypeScript drives gameplay, and a real WebGL scene (Three.js proposed) renders the world. A full Unity/Unreal project is not necessary for the first 3D level. Vite is proposed for local development and bundling. These are architectural recommendations, not installed dependencies or fixed versions. Verify current compatible package releases when initializing. Prefer bundled local assets over runtime CDN dependency.
 
 ## Suggested layout after implementation

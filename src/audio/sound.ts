@@ -1,17 +1,11 @@
-import { bounces } from '../animation/dribble.ts';
-import { BEAT_SECONDS, TOTAL_BEATS } from '../content/rookie-forest.ts';
+import type { Bounce } from '../animation/dribble.ts';
+import type { Level } from '../content/levels.ts';
+import { Recording, recordingRate } from './recording.ts';
+import type { RecordedTrack } from './recording.ts';
 
-type Settings = { music: boolean; effects: boolean };
-type SoundEvent = { beat: number; kind: 'music' | 'hat' | 'bounce' | 'ready' | 'gate' };
-
-const events: SoundEvent[] = [
-  ...Array.from({ length: TOTAL_BEATS }, (_, beat): SoundEvent[] => [
-    { beat, kind: 'music' }, { beat: beat + .5, kind: 'hat' },
-  ]).flat(),
-  ...bounces.map(({ contactBeat }): SoundEvent => ({ beat: contactBeat, kind: 'bounce' })),
-  ...[0, 1, 2, 3].map((beat): SoundEvent => ({ beat, kind: 'ready' })),
-  { beat: TOTAL_BEATS - 4, kind: 'gate' as const },
-].sort((a, b) => a.beat - b.beat);
+export type Track = RecordedTrack | 'trail';
+type Settings = { music: boolean; effects: boolean; track: Track };
+type SoundEvent = { beat: number; kind: 'music' | 'bounce' | 'ready' | 'gate' | 'land' | 'release' | 'shot' };
 
 export class Sound {
   private context?: AudioContext;
@@ -19,8 +13,47 @@ export class Sound {
   private scheduled = new Set<AudioScheduledSourceNode>();
   private anchor?: number;
   private cursor = 0;
+  private events: SoundEvent[] = [];
+  private beatSeconds = 0;
+  private lessonDuration = 0;
+  private generation = 0;
+  private recordings = { cipher: new Recording('cipher'), shiny: new Recording('shiny'),
+    personal: new Recording('personal'), sequel: new Recording('sequel'), realizer: new Recording('realizer') };
 
-  unlock() {
+  private fileUrl?: string;
+  async chooseFile(file: File) {
+    if (!await this.unlock()) return false;
+    const url = URL.createObjectURL(file);
+    const recording = new Recording('personal', url);
+    if (!await recording.load(this.context!)) { URL.revokeObjectURL(url); return false; }
+    this.recordings.personal.stop();
+    if (this.fileUrl) URL.revokeObjectURL(this.fileUrl);
+    this.fileUrl = url;
+    this.recordings.personal = recording;
+    return true;
+  }
+
+  private stopRecordings() {
+    for (const recording of Object.values(this.recordings)) recording.stop();
+  }
+
+  setLesson(level: Level, bounces: Bounce[], landings: number[], shots: number[], releases: number[], passImpacts: number[]) {
+    this.stop();
+    this.beatSeconds = level.beatSeconds;
+    this.lessonDuration = level.duration;
+    this.events = [
+      ...Array.from({ length: level.totalBeats * 2 }, (_, pulse): SoundEvent => ({ beat: pulse / 2, kind: 'music' })),
+      ...bounces.map(({ contactBeat }): SoundEvent => ({ beat: contactBeat, kind: 'bounce' })),
+      ...passImpacts.map((beat): SoundEvent => ({ beat, kind: 'bounce' })),
+      ...landings.map((beat): SoundEvent => ({ beat, kind: 'land' })),
+      ...releases.map((beat): SoundEvent => ({ beat, kind: 'release' })),
+      ...shots.map((beat): SoundEvent => ({ beat, kind: 'shot' })),
+      ...[0, 1, 2, 3].map((beat): SoundEvent => ({ beat, kind: 'ready' })),
+      { beat: level.segments.at(-1)!.start, kind: 'gate' as const },
+    ].sort((a, b) => a.beat - b.beat);
+  }
+
+  async unlock() {
     try {
       this.context ??= new AudioContext();
       if (!this.noise) {
@@ -28,20 +61,49 @@ export class Sound {
         const data = this.noise.getChannelData(0);
         for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
       }
-      void this.context.resume().catch(() => {});
+      await this.context.resume();
+      return this.context.state === 'running';
     } catch {
       // Visual cues also run when Web Audio is unavailable or denied.
+      return false;
     }
+  }
+
+  async preview(track: Track) {
+    this.stop();
+    const generation = this.generation;
+    if (!await this.unlock() || generation !== this.generation) return 0;
+    const context = this.context!;
+    if (track !== 'trail') {
+      const recording = this.recordings[track];
+      const buffer = await recording.load(context);
+      if (!buffer || generation !== this.generation) return 0;
+      return recording.play(context, 0, recordingRate(this.beatSeconds, track), 8) ? 8000 : 0;
+    }
+    const at = context.currentTime + .03;
+    const pulses = 16;
+    for (let i = 0; i < pulses; i++) {
+      this.playTrail(at + i * this.beatSeconds / 2, 8 + i / 2);
+    }
+    return (pulses * this.beatSeconds / 2 + .2) * 1000;
+  }
+
+  reward() {
+    if (this.context?.state !== 'running') return;
+    const now = this.context.currentTime;
+    [659.25, 880, 987.77, 1318.51].forEach((note, i) => this.tone(now + i * .09, .30, note, note, .085, 'triangle'));
   }
 
   start(current: number) {
     this.stop();
-    this.cursor = events.findIndex(event => event.beat * BEAT_SECONDS >= current - .001);
-    if (this.cursor < 0) this.cursor = events.length;
+    this.cursor = this.events.findIndex(event => event.beat * this.beatSeconds >= current - .001);
+    if (this.cursor < 0) this.cursor = this.events.length;
   }
 
   stop() {
+    this.generation++;
     this.anchor = undefined;
+    this.stopRecordings();
     for (const source of this.scheduled) source.stop();
     this.scheduled.clear();
   }
@@ -52,17 +114,21 @@ export class Sound {
     const now = context.currentTime;
     if (this.anchor === undefined || Math.abs(now - (this.anchor + current)) > .15) {
       this.anchor = now - current;
+      this.stopRecordings();
     }
-    while (this.cursor < events.length) {
-      const event = events[this.cursor];
-      const time = this.anchor + event.beat * BEAT_SECONDS;
+    if (settings.music && settings.track !== 'trail') {
+      const rate = recordingRate(this.beatSeconds, settings.track);
+      this.recordings[settings.track].ensurePlaying(context, current * rate, rate, this.lessonDuration - current);
+    }
+    while (this.cursor < this.events.length) {
+      const event = this.events[this.cursor];
+      const time = this.anchor + event.beat * this.beatSeconds;
       if (time > now + .14) break;
       this.cursor++;
       if (time < now - .09) continue;
       const at = Math.max(now, time);
       switch (event.kind) {
-        case 'music': if (settings.music) this.playBeat(at, event.beat); break;
-        case 'hat': if (settings.music) this.percussion(at, .049, .014, 5700); break;
+        case 'music': if (settings.music && settings.track === 'trail') this.playTrail(at, event.beat); break;
         case 'bounce':
           if (settings.effects) {
             this.tone(at, .15, 222, 76, .14, 'sine');
@@ -72,10 +138,30 @@ export class Sound {
         case 'ready':
           if (settings.effects) this.tone(at, .20, 523.25 + 42 * event.beat, 523.25 + 42 * event.beat, .060, 'sine');
           break;
+        case 'land':
+          if (settings.effects) this.tone(at, .13, 146, 62, .16, 'sine');
+          break;
+        case 'release':
+          if (settings.effects) this.tone(at, .13, 660, 880, .060, 'triangle');
+          break;
+        case 'shot':
+          if (settings.effects) {
+            this.percussion(at, .17, .09, 3500);
+            this.tone(at + .04, .17, 659, 784, .027, 'sine');
+          }
+          break;
         case 'gate':
           if (settings.effects) [523.25, 659.25, 783.99, 1046.50].forEach((note, i) => this.tone(at + i * .110, .40, note, note, .07, 'triangle'));
           break;
       }
+    }
+  }
+
+  private playTrail(at: number, beat: number) {
+    if (beat % 1 === 0) {
+      this.playBeat(at, beat);
+    } else {
+      this.percussion(at, .049, .014, 5700);
     }
   }
 

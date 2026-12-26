@@ -31,3 +31,13 @@ Each skill requires a repeatable pose/ball trajectory and clear phase labels, no
 ## Session content
 
 `examples/rookie-forest.json` is a proposed three-minute routine at 80 BPM. It includes setup counts, teaching/rehearsal, simple combinations, short recovery and a finish. It is not yet wired to an app. Advanced drills are excluded from this beginner lesson but belong in the later skill library. Footwork defaults to stationary unless the parent confirms space; the same schedule can then be used with controlled steps. Do not treat the lesson as an exercise prescription or promise of skill improvement.
+
+## Family practice and sources
+
+Eyes Up, partner passing, and the high-five layup use short original prompts based on the following youth coaching material. Rep counts and timing are Dribble Quest design choices.
+
+| Skill | What the grown-up can observe | Family progression |
+| --- | --- | --- |
+| Dribble while scanning | Can the player glance up and call one shape while keeping the next bounce within reach? | Settle on one hand first. Try the other hand, then let a partner hold up fingers. [Jr. NBA dribbling](https://jr.nba.com/how-to-dribble-a-basketball) |
+| Chest pass | Does the ball reach the receiver’s two-hand target at chest height? | Begin close together with a foam ball. Switch the passer and receiver. [Jr. NBA chest pass](https://jr.nba.com/chest-pass/) |
+| Layup footwork | On a right-hand finish, does the left foot provide the takeoff? | Walk through the last two steps without a ball, reach for a partner’s hand, then mirror the sequence. [Jr. NBA Rookie Practice 4](https://jr.nba.com/basketball-practice-plans/rookie/page/4/) |

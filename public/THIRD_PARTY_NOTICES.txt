@@ -20,3 +20,31 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+Music: Cipher
+Kevin MacLeod (incompetech.com), ISRC USUAN1100844
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Dribble Quest uses a trimmed and re-encoded excerpt. Playback tempo varies with the lesson.
+
+Music: Shiny Tech II
+Kevin MacLeod (incompetech.com), ISRC USUAN1100077
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100077
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Dribble Quest uses a trimmed and re-encoded excerpt. Playback tempo varies with the lesson.
+
+Music: Realizer
+Kevin MacLeod (incompetech.com), ISRC USUAN1900024
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900024
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Dribble Quest uses a trimmed and re-encoded excerpt. Playback tempo varies with the lesson.
+
+Music: Shiny Tech
+Kevin MacLeod (incompetech.com), ISRC USUAN1100078
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100078
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Dribble Quest uses a trimmed and re-encoded excerpt. Playback tempo varies with the lesson.

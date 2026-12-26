@@ -2,8 +2,8 @@ export class SessionClock {
   private elapsed = 0;
   private startedAt: number | null = null;
 
-  reset() {
-    this.elapsed = 0;
+  reset(elapsed = 0) {
+    this.elapsed = elapsed;
     this.startedAt = null;
   }
 
