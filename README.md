@@ -4,6 +4,8 @@
 
 GitHub Pages serves the built files from the root of the `gh-pages` branch. A change to the app source needs a fresh production build and a publish to that branch.
 
+Signed-in HomeHub checks the GitHub Pages release each time you open Dribble Quest. Reopen the game after publishing to get the latest version. If the release is unavailable, HomeHub uses its packaged copy. Keep the production HTML, hashed assets and HomeHub player adapter together when changing the build.
+
 **A basketball tutorial and training game, played with a real basketball.**
 
 Follow a basketball coach through moving block worlds. Start with stationary hand control and a slow crossover, then practice controlling the ball while changing direction.
@@ -39,7 +41,7 @@ The setter can tap the court to mark a shot or use the arrow keys to move the ma
 
 A make advances the shooter. With **One shot**, a miss passes the turn and the shooter keeps their spot. With **Two shots**, the shooter gets another try. A second miss sends that shooter back to the start and passes the turn. **Save & exit** keeps the route, turn, and retry state.
 
-**Free Throw Challenge** is available from setup and Skills Lab. Choose one to six players and 5, 10, 15, 20, 25, 30, 50 or 100 shots each. Names are optional. Tap **Made it** or **Missed** after each throw. Each player takes their full set before the next player starts. The most makes wins, and players tied for the top score share the win. **Undo** corrects the last shot, even across a turn change. **Save & exit** keeps your place in this browser.
+**Free Throw Challenge** is available from setup and Skills Lab. Choose one to six players and 5, 10, 15, 20, 25, 30, 50 or 100 shots each. Names are optional. The gold ring marks the center of the free-throw line and shows the current shooter’s number. Tap **Made it** or **Missed** after each throw. Each player takes their full set before the next player starts. The most makes wins, and players tied for the top score share the win. **Undo** corrects the last shot, even across a turn change. **Save & exit** keeps your place in this browser.
 
 **Bump / Knockout** has its own local scoreboard and **Save & exit** control. The board shows the first two shooters and the line order. A make by the trailing shooter puts the lead shooter out. Start with three to six players and use the non-contact rules.
 

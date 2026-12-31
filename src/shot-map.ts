@@ -1,4 +1,4 @@
-import { circle, courtHeight, courtWidth, drawCourt, drawPlayer } from './court-map.ts';
+import { circle, courtHeight, courtWidth, drawCourt, drawTarget, freeThrowSpot } from './court-map.ts';
 import type { ShotGame, ShotSpot } from './core/shot-game.ts';
 
 function clampSpot(x: number, y: number): ShotSpot {
@@ -14,7 +14,7 @@ export function tappedSpot(canvas: HTMLCanvasElement, event: MouseEvent) {
     (event.clientY - bounds.top) * courtHeight / bounds.height);
 }
 
-export function movedSpot(key: string, spot: ShotSpot = { x: 400, y: 304 }) {
+export function movedSpot(key: string, spot: ShotSpot = freeThrowSpot) {
   const step = 24;
   switch (key) {
     case 'ArrowLeft': return clampSpot(spot.x - step, spot.y);
@@ -29,8 +29,8 @@ export function describeSpot({ x, y }: ShotSpot) {
   const side = x < 320 ? 'Left' : x > 480 ? 'Right' : 'Center';
   if (y < 190 && (x < 125 || x > 675)) return side + ' corner';
   if (y < 160 && x >= 272 && x <= 528) return side + ' · Near the hoop';
-  if (y < 305 && x >= 272 && x <= 528) return side + ' · In the paint';
-  if (side === 'Center' && Math.abs(y - 304) < 32) return 'Free-throw line';
+  if (side === 'Center' && Math.abs(y - freeThrowSpot.y) < 32) return 'Free-throw line';
+  if (y < freeThrowSpot.y && x >= 272 && x <= 528) return side + ' · In the paint';
   const outside = Math.hypot(x - 400, y - 72) > 372;
   return side + (outside ? ' · Beyond the arc' : ' · Inside the arc');
 }
@@ -57,6 +57,5 @@ export function drawShotMap(canvas: HTMLCanvasElement, game: ShotGame, history: 
   }
   if (!game.spot) return;
   const shooter = game.phase === 'prove' ? game.setter : game.shooter;
-  circle(ctx, game.spot, 34, '#ffdc63', '#252139');
-  drawPlayer(ctx, game.spot, shooter, false);
+  drawTarget(ctx, game.spot, shooter);
 }

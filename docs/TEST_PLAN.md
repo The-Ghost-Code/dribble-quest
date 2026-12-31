@@ -2,6 +2,8 @@
 
 ## Free Throw Challenge
 
+The court map update passed the production build, 25 unit tests and 26 browser checks in headless Edge 159.0.4402.78 on Windows. The 390 × 844 check verifies the free-throw marker on the first turn, handoff, undo and finish, and checks that the map stays hidden in Bump. See `test-results/free-throw.png`. Physical phone and family playtesting remain open.
+
 The production build, 25 unit tests and 26 browser test entries passed on Windows with Node.js 24.18.0 and headless Edge 159.0.4402.78 using SwiftShader. Unit tests cover 10, 25 and 50 shots per player, ties and a solo set with no makes. At 390 × 844 the touch test checks both entry points, a five-shot set, saving and reloading, undo across a handoff, a tie and a corrected final score. Physical phone, TV and family playtests remain open.
 
 ## Half-court shot charts

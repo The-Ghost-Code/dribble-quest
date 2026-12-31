@@ -1,8 +1,9 @@
 import type { ShotSpot } from './core/shot-game.ts';
 
-// Both boards use the same court coordinates, independent of screen size.
+// All boards use the same court coordinates, independent of screen size.
 export const courtWidth = 800;
 export const courtHeight = 600;
+export const freeThrowSpot = { x: courtWidth / 2, y: 304 };
 const colors = ['#1467bc', '#c03a37', '#087354', '#803cad', '#9b5206', '#007383'];
 export function playerBadge(index: number) {
   const badge = document.createElement('span');
@@ -27,7 +28,7 @@ export function drawCourt(canvas: HTMLCanvasElement) {
   ctx.strokeStyle = '#76624e';
   ctx.lineWidth = 4;
   ctx.strokeRect(2, 2, courtWidth - 4, courtHeight - 4);
-  ctx.strokeRect(272, 2, 256, 302);
+  ctx.strokeRect(272, 2, 256, freeThrowSpot.y - 2);
   ctx.beginPath();
   ctx.moveTo(48, 2);
   ctx.lineTo(48, 192);
@@ -35,11 +36,11 @@ export function drawCourt(canvas: HTMLCanvasElement) {
   ctx.lineTo(752, 2);
   ctx.stroke();
   ctx.beginPath();
-  ctx.arc(400, 304, 96, 0, Math.PI);
+  ctx.arc(freeThrowSpot.x, freeThrowSpot.y, 96, 0, Math.PI);
   ctx.stroke();
   ctx.setLineDash([12, 12]);
   ctx.beginPath();
-  ctx.arc(400, 304, 96, Math.PI, 2 * Math.PI);
+  ctx.arc(freeThrowSpot.x, freeThrowSpot.y, 96, Math.PI, 2 * Math.PI);
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.beginPath();
@@ -71,4 +72,9 @@ export function drawPlayer(ctx: CanvasRenderingContext2D, point: ShotSpot, index
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(String(index + 1), point.x, point.y);
+}
+
+export function drawTarget(ctx: CanvasRenderingContext2D, point: ShotSpot, player: number) {
+  circle(ctx, point, 34, '#ffdc63', '#252139');
+  drawPlayer(ctx, point, player, false);
 }

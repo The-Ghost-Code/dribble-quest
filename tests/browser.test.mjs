@@ -200,6 +200,9 @@ test('Dribble Quest production build in Chromium', { timeout: 90000 }, async t =
       const make = page.locator('[data-court-shot=make][data-lane="0"]');
       const miss = page.locator('[data-court-shot=miss][data-lane="0"]');
       const undo = page.locator('#court-game-undo');
+      const map = page.locator('#world-map');
+      assert.equal(await map.getAttribute('aria-label'), 'Rocket at the center of the free-throw line');
+      await page.screenshot({ path: 'test-results/free-throw.png' });
       assert.equal(await page.locator('[data-court-shot]:visible').count(), 2);
       await make.tap();
       await miss.tap();
@@ -211,12 +214,15 @@ test('Dribble Quest production build in Chromium', { timeout: 90000 }, async t =
       await seeText(page, '#court-game-info', 'Shot 3 of 5 · 1 made');
       for (let i = 0; i < 3; i++) await make.tap();
       await seeText(page, '#court-game-turn', 'Grandpa shoots');
+      assert.equal(await map.getAttribute('aria-label'), 'Grandpa at the center of the free-throw line');
       await undo.tap();
+      assert.equal(await map.getAttribute('aria-label'), 'Rocket at the center of the free-throw line');
       await seeText(page, '#court-game-info', 'Shot 5 of 5 · 3 made');
       await make.tap();
       for (let i = 0; i < 4; i++) await make.tap();
       await miss.tap();
       await seeText(page, '#court-game-turn', 'Tie! Rocket · Grandpa');
+      assert.ok(await map.isHidden());
       assert.ok(await make.isDisabled() && await miss.isDisabled());
       await undo.tap();
       await make.tap();
@@ -997,6 +1003,7 @@ test('Dribble Quest production build in Chromium', { timeout: 90000 }, async t =
       await seeText(page, '#court-game-turn', 'Grandpa shoots');
       await page.locator('#court-game-save').click();
       await page.locator('#open-bump-game').click();
+      assert.ok(await page.locator('#world-map').isHidden());
       assert.equal(await page.locator('#court-game-count').inputValue(), '3');
       await page.locator('#court-game-setup button[type=submit]').click();
       await page.locator('[data-court-shot=make][data-lane="1"]').click();

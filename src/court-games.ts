@@ -1,7 +1,7 @@
 import { defaultWorldRules, freeThrowWinners, newCourtGame, newFreeThrowGame, recordCourtShot, worldRoute } from './core/court-games.ts';
 import type { CourtGame, CourtGameKind, FreeThrowGame, WorldRules } from './core/court-games.ts';
 import { drawWorldMap } from './world-map.ts';
-import { playerBadge } from './court-map.ts';
+import { drawCourt, drawTarget, freeThrowSpot, playerBadge } from './court-map.ts';
 import { element } from './ui.ts';
 
 const labels = { world: 'Around the World', bump: 'Bump / Knockout', free: 'Free Throw Challenge' };
@@ -106,6 +106,11 @@ export function installCourtGames(onOpen: () => void) {
   function drawFreeThrows(game: FreeThrowGame, winners: number[]) {
     const { names, turn, attempts, makes, limit } = game;
     const finished = winners.length > 0;
+    if (!finished) {
+      map.setAttribute('aria-label', names[turn] + ' at the center of the free-throw line');
+      const ctx = drawCourt(map);
+      if (ctx) drawTarget(ctx, freeThrowSpot, turn);
+    }
     element('court-game-turn').textContent = !finished ? names[turn] + ' shoots'
       : names.length === 1 ? 'Finished!'
       : winners.length === 1 ? names[winners[0]] + ' wins!'
@@ -164,8 +169,11 @@ export function installCourtGames(onOpen: () => void) {
     scores.replaceChildren();
     const winners = game.kind === 'free' ? freeThrowWinners(game) : [];
     const finished = game.kind === 'free' ? winners.length > 0 : game.winner !== null;
-    map.hidden = kind !== 'world';
-    element('world-key').hidden = kind !== 'world';
+    map.hidden = game.kind === 'bump' || (game.kind === 'free' && finished);
+    const key = element('world-key');
+    key.hidden = map.hidden;
+    key.textContent = game.kind === 'free' ? 'Shoot from the center of the free-throw line'
+      : 'Gold ring = next shot · Match player numbers below';
     if (game.kind === 'free') {
       drawFreeThrows(game, winners);
       element('court-game-status').textContent = status;

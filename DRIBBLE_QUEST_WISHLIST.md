@@ -41,6 +41,7 @@ Coaching references for these drills include the [Jr. NBA pivot-foot lesson](htt
 Family requests now playable include separate kid profiles and wallets, try-before-buy gear previews, the Aurora All-Star Kit and Lava High-Tops, a personal soundtrack option, Stoplight Jam, and Freeze Frame with hand-placement and footwork videos. Playtest whether choosing a prize first helps each child want a second round, and whether the shooting cue carries over to the next unprompted shot.
 
 ## Family court update
+- Free Throw Challenge shows the current player’s numbered marker at the center of the free-throw line. Check that each shooter can find the spot and recognize the change of turn.
 - Free Throw Challenge lets one to six players take a full set of shots each. Choose 10, 25, 50 or another preset, then record makes and misses. The scoreboard shows the next shot and the final winner or tie. Try a short set together to check the handoff between shooters.
 - Both games now use a half-court shot chart. Around the World shows all players with colored numbered dots, including ties. In PIG / HORSE the setter can tap a spot and the next shooter gets the same target after a make. The family can check whether the markers are easy to match to real spots on the court.
 - PIG / HORSE now contains finger scrolling inside the board. Choose a new game or resume a saved game. Review finished scores and clear the history separately from unfinished games.
