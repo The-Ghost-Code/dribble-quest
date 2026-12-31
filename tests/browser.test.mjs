@@ -44,6 +44,53 @@ test('Dribble Quest production build in Chromium', { timeout: 90000 }, async t =
   t.diagnostic(`Chromium ${browser.version()} on ${process.platform}`);
   await mkdir('test-results', { recursive: true });
 
+  await t.test('PIG hands off a tapped spot, locks it for copies and restores it after rotation and reload', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const errors = recordErrors(page);
+    try {
+      await page.goto(url);
+      await enterPlayer(page, 'Rocket');
+      await page.locator('#open-shot-board').tap();
+      await page.locator('#shot-new').tap();
+      await page.locator('#shot-setup button[type=submit]').tap();
+      const map = page.locator('#shot-map');
+      const spot = () => page.evaluate(() => JSON.parse(localStorage.getItem('dq.shot-game.v1'))[0].game.spot);
+      await map.press('ArrowLeft');
+      assert.deepEqual(await spot(), { x: 376, y: 304 });
+      await page.locator('#shot-clear-spot').tap();
+      assert.equal(await spot(), undefined);
+      const box = await map.boundingBox();
+      await map.tap({ position: { x: box.width * .1, y: box.height * .2 } });
+      const picked = await spot();
+      assert.ok(Math.abs(picked.x - 80) < 4 && Math.abs(picked.y - 120) < 4);
+      await page.locator('#shot-made').tap();
+      await seeText(page, '#shot-turn', 'Player 2 shoots');
+      await seeText(page, '#shot-direction', 'Left corner · Copy the shot from the gold ring.');
+      assert.equal(await map.getAttribute('aria-disabled'), 'true');
+      await map.tap({ force: true });
+      assert.deepEqual(await spot(), picked);
+      await page.screenshot({ path: 'test-results/pig-spot.png' });
+      await page.locator('#shot-save').tap();
+      await page.setViewportSize({ width: 844, height: 390 });
+      await page.reload();
+      await enterPlayer(page, 'Rocket');
+      await page.locator('#open-shot-board').tap();
+      await page.locator('#shot-saves button').tap();
+      assert.deepEqual(await spot(), picked);
+      await page.locator('#shot-missed').tap();
+      assert.equal(await spot(), undefined);
+      await page.locator('#shot-undo').tap();
+      assert.deepEqual(await spot(), picked);
+      await page.locator('#shot-undo').tap();
+      await map.tap();
+      assert.notDeepEqual(await spot(), picked);
+      await page.locator('#shot-missed').tap();
+      assert.equal(await spot(), undefined);
+      await seeText(page, '#shot-turn', 'Player 2 shoots');
+      assert.deepEqual(errors, []);
+    } finally { await page.close(); }
+  });
+
   await t.test('PIG imports the original single save with its undo and paused clocks', async () => {
     const page = await browser.newPage({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
     const errors = recordErrors(page);
@@ -135,6 +182,61 @@ test('Dribble Quest production build in Chromium', { timeout: 90000 }, async t =
     } finally { await page.close(); }
   });
 
+  await t.test('Free Throw Challenge counts full sets, resumes, and allows undo across turns and results', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const errors = recordErrors(page);
+    try {
+      await page.goto(url);
+      await enterPlayer(page, 'Rocket');
+      await page.locator('#open-free-game').tap();
+      const limit = page.locator('#free-limit');
+      assert.equal(await limit.inputValue(), '10');
+      await limit.selectOption('25');
+      await limit.selectOption('50');
+      await limit.selectOption('5');
+      await page.locator('#court-game-names input').first().fill('Rocket');
+      await page.locator('#court-game-names input').last().fill('Grandpa');
+      await page.locator('#court-game-setup button[type=submit]').tap();
+      const make = page.locator('[data-court-shot=make][data-lane="0"]');
+      const miss = page.locator('[data-court-shot=miss][data-lane="0"]');
+      const undo = page.locator('#court-game-undo');
+      assert.equal(await page.locator('[data-court-shot]:visible').count(), 2);
+      await make.tap();
+      await miss.tap();
+      await seeText(page, '#court-game-info', 'Shot 3 of 5 · 1 made');
+      await page.locator('#court-game-save').tap();
+      await page.reload();
+      await enterPlayer(page, 'Rocket');
+      await page.locator('#open-free-game').tap();
+      await seeText(page, '#court-game-info', 'Shot 3 of 5 · 1 made');
+      for (let i = 0; i < 3; i++) await make.tap();
+      await seeText(page, '#court-game-turn', 'Grandpa shoots');
+      await undo.tap();
+      await seeText(page, '#court-game-info', 'Shot 5 of 5 · 3 made');
+      await make.tap();
+      for (let i = 0; i < 4; i++) await make.tap();
+      await miss.tap();
+      await seeText(page, '#court-game-turn', 'Tie! Rocket · Grandpa');
+      assert.ok(await make.isDisabled() && await miss.isDisabled());
+      await undo.tap();
+      await make.tap();
+      await seeText(page, '#court-game-turn', 'Grandpa wins!');
+      await seeText(page, '#court-game-info', '5 of 5 made');
+      await page.locator('#court-game-new').tap();
+      assert.equal(await limit.inputValue(), '5');
+      await page.locator('#court-game-count').selectOption('1');
+      await limit.selectOption('10');
+      await page.locator('#court-game-setup button[type=submit]').tap();
+      await seeText(page, '#court-game-info', 'Shot 1 of 10 · 0 made');
+      await page.locator('#court-game-save').tap();
+      await page.locator('#open-skill-board').tap();
+      await page.locator('#skill-picker').selectOption({ label: 'Free Throw Challenge' });
+      await page.locator('#play-coached-skill').tap();
+      await seeText(page, '#court-game-info', 'Shot 1 of 10 · 0 made');
+      assert.deepEqual(errors, []);
+    } finally { await page.close(); }
+  });
+
   await t.test('Around the World shows the active spot and restores the return route and second try', async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const errors = recordErrors(page);
@@ -146,8 +248,12 @@ test('Dribble Quest production build in Chromium', { timeout: 90000 }, async t =
       await page.locator('#world-lay-ins').check();
       await page.locator('#world-direction').selectOption('back');
       await page.locator('#world-miss-rule').selectOption('retry');
+      await page.locator('#court-game-count').selectOption('6');
       await page.locator('#court-game-setup button[type=submit]').tap();
       await seeText(page, '#court-game-info', 'Left lay-in · 1 of 13');
+      assert.equal(await page.locator('#court-game-scores .court-player').count(), 6);
+      assert.match(await page.locator('#world-map').getAttribute('aria-label'), /Player 6 at Left lay-in/);
+      await page.screenshot({ path: 'test-results/world-group.png' });
       const make = page.locator('[data-court-shot=make][data-lane="0"]');
       const miss = page.locator('[data-court-shot=miss][data-lane="0"]');
       for (let i = 0; i < 7; i++) await make.tap();

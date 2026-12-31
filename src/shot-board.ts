@@ -1,5 +1,7 @@
-import { newShotGame, recordShot } from './core/shot-game.ts';
-import type { FinalLetter, ShotGame } from './core/shot-game.ts';
+import { chooseSpot, newShotGame, recordShot } from './core/shot-game.ts';
+import type { FinalLetter, ShotGame, ShotSpot } from './core/shot-game.ts';
+import { playerBadge } from './court-map.ts';
+import { describeSpot, drawShotMap, movedSpot, tappedSpot } from './shot-map.ts';
 import { localVoice, speak, stopSpeaking } from './audio/sound.ts';
 import { element } from './ui.ts';
 import { installShotTimer } from './shot-timer.ts';
@@ -15,6 +17,8 @@ export function installShotBoard(onOpen: () => void) {
   const wordInput = element<HTMLInputElement>('shot-word');
   const wordPresets = setup.querySelectorAll<HTMLButtonElement>('.shot-word-presets button');
   const round = element('shot-round');
+  const map = element<HTMLCanvasElement>('shot-map');
+  const clearSpot = element<HTMLButtonElement>('shot-clear-spot');
   const entries = element('shot-names');
   const playerCount = element<HTMLSelectElement>('shot-count');
   const change = element<HTMLButtonElement>('shot-edit');
@@ -138,7 +142,7 @@ export function installShotBoard(onOpen: () => void) {
         letterCall.textContent = '';
         update();
         dialog.scrollTop = 0;
-        (finished ? change : madeButton).focus({ preventScroll: true });
+        (finished ? change : game.phase === 'set' ? map : madeButton).focus({ preventScroll: true });
       };
       (finished ? results : saves).append(button);
     }
@@ -198,28 +202,59 @@ export function installShotBoard(onOpen: () => void) {
     renderNames(game?.names);
     wordPresets[0].focus({ preventScroll: true });
   }
+  function updateSpot(game: ShotGame) {
+    const { phase, winner, names, shooter, spot } = game;
+    const picking = phase === 'set' && winner === null;
+    const location = spot ? describeSpot(spot) : '';
+    map.tabIndex = picking ? 0 : -1;
+    map.setAttribute('aria-disabled', String(!picking));
+    map.setAttribute('aria-label', picking ? 'Choose a shooting spot. Use arrow keys to move the marker.'
+      : 'Shot chart' + (location ? ' · ' + location : ''));
+    clearSpot.hidden = !picking || !spot;
+    element('shot-direction').textContent = winner !== null ? 'Start a new game to play again.' : {
+      set: spot ? location + ' · Shoot from the gold ring.' : 'Tap the court to pick a spot. A make sets it for everyone else.',
+      match: spot ? location + ' · Copy the shot from the gold ring.' : 'Copy the same shot from the same spot.',
+      prove: 'Prove it! Make the original shot again to give ' + names[shooter] + ' the last letter.',
+      retry: 'One more try at the same shot. A miss gives you the last letter.',
+    }[phase];
+    drawShotMap(map, game, history);
+  }
+
+  function selectSpot(spot?: ShotSpot) {
+    if (!game || game.phase !== 'set' || game.winner !== null) return;
+    game = chooseSpot(game, spot);
+    updateSpot(game);
+    saveGame();
+  }
+  map.onclick = event => selectSpot(tappedSpot(map, event));
+  map.onkeydown = event => {
+    const spot = movedSpot(event.key, game?.spot);
+    if (!spot) return;
+    event.preventDefault();
+    selectSpot(spot);
+  };
+  clearSpot.onclick = () => {
+    selectSpot();
+    map.focus({ preventScroll: true });
+  };
+
   function update() {
     if (!game) { showSetup(); return; }
     const { winner, phase, names, shooter, setter, word, letters } = game;
     const heading = element('shot-turn');
-    const direction = element('shot-direction');
     setup.hidden = true;
     picker.hidden = true;
     round.hidden = false;
     heading.textContent = winner !== null ? names[winner] + ' wins!'
       : names[phase === 'prove' ? setter : shooter] + ' shoots';
-    direction.textContent = winner !== null ? 'Start a new game to play again.' : {
-      set: 'Choose a shot. A make sets it for everyone else.',
-      match: 'Copy the same shot from the same spot.',
-      prove: 'Prove it! Make the original shot again to give ' + names[shooter] + ' the last letter.',
-      retry: 'One more try at the same shot. A miss gives you the last letter.',
-    }[phase];
+    updateSpot(game);
     const scores = element('shot-scores');
     scores.replaceChildren();
     names.forEach((name, i) => {
       const entry = document.createElement('li');
       const label = document.createElement('strong');
-      label.textContent = name;
+      label.append(playerBadge(i), name);
+      entry.classList.toggle('active-shooter', winner === null && i === (phase === 'prove' ? setter : shooter));
       const tally = document.createElement('span');
       tally.textContent = word.slice(0, letters[i]) + '□'.repeat(word.length - letters[i]);
       tally.setAttribute('aria-label', letters[i] + ' of ' + word.length + ' letters');
@@ -261,7 +296,8 @@ export function installShotBoard(onOpen: () => void) {
     update();
     gameClock.reset();
     timer.reset(true);
-    element('shot-made').focus();
+    dialog.scrollTop = 0;
+    map.focus({ preventScroll: true });
   };
   for (const [button, made] of [[madeButton, true], [missedButton, false]] as const) {
     button.onclick = () => {
@@ -270,6 +306,7 @@ export function installShotBoard(onOpen: () => void) {
       history = [...history.slice(-49), game];
       game = recordShot(game, made);
       update();
+      dialog.scrollTop = 0;
       timer.reset(true);
       const player = game.letters.findIndex((count, i) => count > before.letters[i]);
       letterCall.textContent = '';
@@ -294,6 +331,7 @@ export function installShotBoard(onOpen: () => void) {
     letterCall.textContent = '';
     game = history.pop() ?? game;
     update();
+    dialog.scrollTop = 0;
     timer.reset(false);
   };
   change.onclick = showSetup;

@@ -1,5 +1,13 @@
 # QA and validation plan
 
+## Free Throw Challenge
+
+The production build, 25 unit tests and 26 browser test entries passed on Windows with Node.js 24.18.0 and headless Edge 159.0.4402.78 using SwiftShader. Unit tests cover 10, 25 and 50 shots per player, ties and a solo set with no makes. At 390 × 844 the touch test checks both entry points, a five-shot set, saving and reloading, undo across a handoff, a tie and a corrected final score. Physical phone, TV and family playtests remain open.
+
+## Half-court shot charts
+
+The production build, 24 unit tests and 25 browser test entries passed with Node.js 24.18.0 and headless Edge 159.0.4402.78 on Windows with SwiftShader. The 390 × 844 touch test selects a PIG spot, checks that a matching shooter cannot change it, and verifies the same location after rotation to 844 × 390, reload and undo. It also checks arrow-key selection and clearing the spot. Unit tests cover handoffs, retries and proof shots. The Around the World check starts six players on one spot and verifies their positions on the return leg. See `test-results/pig-spot.png`, `test-results/world-group.png` and `test-results/world-return.png`. Physical phone, TV and family playtesting remain open.
+
 ## Family scoreboard update
 
 The production build, 23 unit tests and all 24 browser test entries passed with Node.js 24.18.0 and headless Edge 159.0.4402.78 on Windows with SwiftShader. Run `npm.cmd run build`, `npm.cmd test` and `npm.cmd run test:browser`.

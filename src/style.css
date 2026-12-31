@@ -63,6 +63,7 @@ h1 em { color: var(--gold); font-style: normal; }
 .primary span { font-size: .91em; }
 .setup-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 340px); gap: 8px; margin-top: 11px; }
 .setup-actions .small-button { min-width: 0; padding: 10px 6px; overflow-wrap: anywhere; }
+#open-free-game { grid-column: 1 / -1; }
 .setup { min-width: 0; container-type: inline-size; }
 .setup h1, body[data-level="fakes"] .setup h1 { font-size: clamp(2rem, 19cqi, 6.8rem); line-height: .94; letter-spacing: -.065em; overflow-wrap: anywhere; }
 #roster { width: min(530px, 94vw); max-height: 92dvh; padding: clamp(16px, 4vw, 32px); border: 1px solid #588475; border-radius: 22px; background: #122d27; color: #fff9ea; box-shadow: 0 24px 90px #06130f99; }
@@ -94,7 +95,7 @@ h1 em { color: var(--gold); font-style: normal; }
 #skill-points { display: inline-block; color: var(--gold); margin-bottom: 9px; }
 #shot-scores { display: grid; gap: 6px; padding: 0; list-style: none; }
 #shot-scores li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 8px 12px; border-radius: 8px; background: #39304d; overflow-wrap: anywhere; }
-#shot-scores span { letter-spacing: .18em; font-weight: 900; color: var(--gold); }
+#shot-scores li > span { letter-spacing: .18em; font-weight: 900; color: var(--gold); }
 #shot-scores .shot-out { opacity: .6; }
 #shot-error { color: #ffc7ac; }
 .court-board #shot-clock-setting { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -118,7 +119,7 @@ h1 em { color: var(--gold); font-style: normal; }
 #court-game-turn { margin-block: 0 7px; }
 #court-game-scores { display: grid; gap: 7px; list-style: none; padding: 0; }
 #court-game-scores li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 8px; background: #38304d; overflow-wrap: anywhere; }
-#court-game-scores span { color: var(--gold); font-weight: 800; }
+#court-game-scores li > span { color: var(--gold); font-weight: 800; }
 #court-game-scores .shot-out { opacity: .62; }
 .court-game-actions [data-court-shot] { min-height: 60px; overflow-wrap: anywhere; font-weight: 850; text-align: center; }
 .court-game-actions .court-miss { background: #682a40; border-color: #b86e87; }
@@ -134,7 +135,7 @@ h1 em { color: var(--gold); font-style: normal; }
 .shot-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
 .shot-toggles label { display: flex; align-items: center; gap: 7px; margin: 0; }
 .shot-toggles input { width: 1.15rem; height: 1.15rem; min-height: 0; accent-color: var(--gold); }
-.shot-actions { position: sticky; bottom: -1px; padding-block: 6px 3px; background: #252139; }
+.shot-actions { padding-block: 6px 3px; }
 #shot-made, #shot-missed { min-height: 66px; font-size: clamp(1rem, 5vw, 1.35rem); font-weight: 900; text-align: center; }
 #shot-missed { background: #682a40; border-color: #b86e87; }
 #player-entry { display: grid; gap: 10px; margin-bottom: 16px; }
@@ -305,7 +306,6 @@ body:has(:is(#shot-board, #court-game)[open]) {
   scroll-padding-block: 80px 12px;
   overflow-wrap: anywhere;
 }
-#shot-board:has(#shot-round:not([hidden])) { scroll-padding-bottom: 128px; }
 #shot-board header, #court-game header { top: 0; }
 @media (max-width: 700px), (max-height: 550px), (pointer: coarse) {
   #shot-board, #court-game {
@@ -333,9 +333,24 @@ body:has(:is(#shot-board, #court-game)[open]) {
 #world-settings .world-lay-ins { display: flex; align-items: center; min-height: 44px; }
 #world-lay-ins { width: 20px; flex-shrink: 0; accent-color: var(--gold); }
 #world-preview { margin: 0; line-height: 1.5; }
-#world-map { display: block; width: min(100%, 480px); margin: 10px auto; border-radius: 10px; }
+.court-map { display: block; width: min(100%, 460px); height: auto; margin: 10px auto 6px; border-radius: 10px; }
+#shot-map[aria-disabled="false"] { cursor: crosshair; }
+.court-key {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px;
+  margin: 4px 0; color: #eee8fc; font-size: .9rem; font-weight: 700;
+}
+.court-key b { font-size: 1.45rem; line-height: 1; vertical-align: middle; }
+.made-mark { color: #61da8a; }
+.miss-mark { color: #ff8078; }
+#shot-clear-spot { margin-left: auto; }
+#shot-direction, #court-game-info { margin: 5px 0; }
+#shot-letter-call:empty { display: none; }
+#shot-scores .court-player, #court-game-scores .court-player {
+  display: inline-grid; place-items: center; width: 26px; height: 26px;
+  margin-right: 8px; color: white; border: 2px solid white; border-radius: 50%;
+  font-size: .85rem; font-weight: 900; vertical-align: middle;
+}
+#shot-scores .active-shooter, #court-game-scores .active-shooter { outline: 2px solid var(--gold); }
 @media (max-height: 550px) {
-  #shot-board .shot-actions { position: static; }
-  #shot-board:has(#shot-round:not([hidden])) { scroll-padding-bottom: 12px; }
-  #world-map { width: min(100%, 340px); }
+  .court-map { width: min(100%, 340px); }
 }

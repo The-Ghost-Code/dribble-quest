@@ -1,68 +1,41 @@
 import { defaultWorldRules, worldRoute, worldSpots } from './core/court-games.ts';
 import type { CourtGame } from './core/court-games.ts';
+import { circle, drawCourt, drawPlayer } from './court-map.ts';
 
-// Half court viewed from the shooter's side, with the hoop at the top.
-export function drawWorldMap(canvas: HTMLCanvasElement, game: CourtGame) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+export function drawWorldMap(canvas: HTMLCanvasElement, game: Exclude<CourtGame, { kind: 'free' }>) {
   const rules = game.rules ?? defaultWorldRules;
   const route = worldRoute(rules);
-  const step = game.makes[game.turn];
-  const current = route[step];
-  const outer = rules.distance === '3';
-  const points = outer
-    ? [[70, 104], [170, 287], [400, 372], [630, 287], [730, 104]]
-    : [[180, 104], [244, 222], [400, 284], [556, 222], [620, 104]];
   const spots = rules.layIns ? ['Left lay-in', ...worldSpots, 'Right lay-in'] : worldSpots;
+  const points = rules.distance === '3'
+    ? [[72, 115], [148, 366], [400, 458], [652, 366], [728, 115]]
+    : [[182, 115], [240, 284], [400, 333], [560, 284], [618, 115]];
   if (rules.layIns) {
-    points.unshift([330, 113]);
-    points.push([470, 113]);
+    points.unshift([320, 115]);
+    points.push([480, 115]);
   }
-  canvas.setAttribute('aria-label', spots.join(', ') + '. ' + (current
-    ? game.names[game.turn] + ' at ' + current : 'Route complete'));
-  ctx.fillStyle = '#b97342';
-  ctx.fillRect(0, 0, 800, 420);
-  ctx.fillStyle = '#f7c78c';
-  ctx.fillRect(16, 16, 768, 404);
-  ctx.fillStyle = '#446a76';
-  ctx.fillRect(300, 16, 200, 202);
-  ctx.strokeStyle = '#fff9df';
-  ctx.lineWidth = 5;
-  ctx.strokeRect(16, 16, 768, 404);
-  ctx.strokeRect(300, 16, 200, 202);
-  ctx.beginPath();
-  ctx.arc(400, 218, 80, 0, Math.PI);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(120, 16);
-  ctx.lineTo(120, 80);
-  ctx.arc(400, 80, 280, Math.PI, 0, true);
-  ctx.lineTo(680, 16);
-  ctx.stroke();
-  ctx.fillRect(350, 36, 100, 8);
-  ctx.strokeStyle = '#ef5929';
-  ctx.beginPath();
-  ctx.arc(400, 62, 18, 0, Math.PI * 2);
-  ctx.stroke();
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = 'bold 34px system-ui';
+  const positions = game.makes.map(step => route[step] ?? 'Finished');
+  const active = game.winner === null ? positions[game.turn] : '';
+  canvas.setAttribute('aria-label', game.names.map((name, i) => name + ' at ' + positions[i]).join('. ')
+    + (active ? '. ' + game.names[game.turn] + ' shoots next.' : '. Route complete.'));
+  const ctx = drawCourt(canvas);
+  if (!ctx) return;
   points.forEach(([x, y], i) => {
-    const active = spots[i] === current;
-    const cleared = route.slice(0, step).includes(spots[i]) && !route.slice(step).includes(spots[i]);
-    ctx.beginPath();
-    ctx.arc(x, y, active ? 38 : 29, 0, Math.PI * 2);
-    ctx.fillStyle = active ? '#ffdb5a' : cleared ? '#176149' : '#252139';
-    ctx.fill();
-    ctx.strokeStyle = active ? '#252139' : '#fff9df';
-    ctx.stroke();
-    ctx.fillStyle = active ? '#252139' : '#fff';
-    ctx.fillText(cleared ? '✓' : String(i + 1), x, y);
-    if (active) {
-      ctx.beginPath();
-      ctx.arc(x, y, 47, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+    const current = spots[i] === active;
+    const players = positions.flatMap((position, player) => position === spots[i] ? [player] : []);
+    if (current) circle(ctx, { x, y }, 40, '#ffdc63', '#252139');
+    circle(ctx, { x, y }, 31, current ? '#ffdc63' : '#fff7e7', '#252139');
+    ctx.fillStyle = '#252139';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold 36px system-ui';
+    ctx.fillText(String(i + 1), x, y);
+
+    // Center each row independently so up to six players can share one spot.
+    players.forEach((player, index) => {
+      const row = Math.floor(index / 3);
+      const count = Math.min(3, players.length - row * 3);
+      const offset = (index % 3 - (count - 1) / 2) * 48;
+      drawPlayer(ctx, { x: x + offset, y: y + 61 + row * 48 }, player, current && player === game.turn);
+    });
   });
 }

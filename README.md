@@ -31,11 +31,15 @@ The **Practice drills** group teaches the movements on a stationary court. The s
 
 **Play PIG / HORSE** opens a full-screen board on phones. Choose **New game** or resume any saved game. Pick a built-in word or type a custom word with 2–10 letters. Enter two to six names, then record makes and misses. Choose whether the setter must prove the final letter, the matching player gets another try, or the last letter takes effect immediately.
 
+The setter can tap the court to mark a shot or use the arrow keys to move the marker. A make locks the gold ring for every copy, retry and proof shot. A miss by the setter lets the next player pick a spot. The chart shows recent marked makes as green dots and misses as red crosses. You can also keep score without marking spots. Saves and undo preserve the selected position.
+
 **All games** shows unfinished games and a history of completed games with the winner, date, and each player's letters. Select a result to review it or undo the last shot. **Clear history** asks for confirmation and removes finished games only. The browser stores these games together for the family at the current site address. Older single-game saves open in the same list.
 
-**Around the World** shows the current shooter on a half-court map and lists each player's next spot. Choose a 2-point or 3-point arc from left corner through left diagonal, middle, right diagonal and right corner. Add a left and right lay-in for seven spots. **Out and back** reverses the route after the last spot, for nine makes or thirteen with lay-ins. Use a distance where each player can shoot comfortably.
+**Around the World** shows every player's next spot on a half-court map. Match the colored player numbers to the names below. The gold ring marks the next shot. Choose a 2-point or 3-point arc from left corner through left diagonal, middle, right diagonal and right corner. Add a left and right lay-in for seven spots. **Out and back** reverses the route after the last spot, for nine makes or thirteen with lay-ins. Use a distance where each player can shoot comfortably.
 
 A make advances the shooter. With **One shot**, a miss passes the turn and the shooter keeps their spot. With **Two shots**, the shooter gets another try. A second miss sends that shooter back to the start and passes the turn. **Save & exit** keeps the route, turn, and retry state.
+
+**Free Throw Challenge** is available from setup and Skills Lab. Choose one to six players and 5, 10, 15, 20, 25, 30, 50 or 100 shots each. Names are optional. Tap **Made it** or **Missed** after each throw. Each player takes their full set before the next player starts. The most makes wins, and players tied for the top score share the win. **Undo** corrects the last shot, even across a turn change. **Save & exit** keeps your place in this browser.
 
 **Bump / Knockout** has its own local scoreboard and **Save & exit** control. The board shows the first two shooters and the line order. A make by the trailing shooter puts the lead shooter out. Start with three to six players and use the non-contact rules.
 

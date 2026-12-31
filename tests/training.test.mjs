@@ -5,7 +5,28 @@ import { BALL_RADIUS, bouncePosition, createTraining, hoopPoint, wallPoint } fro
 import { SessionClock } from '../src/core/clock.ts';
 import { Rewards } from '../src/core/rewards.ts';
 import { gear } from '../src/content/shop.ts';
-import { defaultWorldRules, newCourtGame, recordCourtShot, worldRoute } from '../src/core/court-games.ts';
+import { defaultWorldRules, freeThrowWinners, newCourtGame, newFreeThrowGame, recordCourtShot, worldRoute } from '../src/core/court-games.ts';
+
+test('Free throws count every attempt and wait for everyone to finish before naming winners', () => {
+  for (const limit of [10, 25, 50]) {
+    let game = newFreeThrowGame(['A', 'B', 'C'], limit);
+    for (const [player, score] of [limit - 1, limit, limit].entries()) {
+      for (let shot = 0; shot < limit; shot++) {
+        assert.equal(game.turn, player);
+        assert.equal(game.attempts, shot);
+        assert.deepEqual(freeThrowWinners(game), []);
+        game = recordCourtShot(game, shot < score);
+      }
+    }
+    assert.deepEqual(game.makes, [limit - 1, limit, limit]);
+    assert.deepEqual(freeThrowWinners(game), [1, 2]);
+    assert.equal(recordCourtShot(game, true), game);
+  }
+  let solo = newFreeThrowGame(['A'], 5);
+  for (let i = 0; i < 5; i++) solo = recordCourtShot(solo, false);
+  assert.deepEqual(solo.makes, [0]);
+  assert.deepEqual(freeThrowWinners(solo), [0]);
+});
 
 test('Around the World keeps each shooter’s spot on a miss, including old saves', () => {
   let game = newCourtGame('world', ['A', 'B']);
@@ -61,6 +82,32 @@ test('Eyes Up builds a steady bounce on each side before showing a number', asyn
     assert.ok(distance(training.poseAt(part.start - .0001).ball, training.poseAt(part.start).ball) < .001);
   }
   assert.equal(nextAdventure(lookUp), forest);
+});
+
+test('The setter owns the spot until the last copy, including retries and proof shots', async () => {
+  const { newShotGame, chooseSpot, recordShot } = await import('../src/core/shot-game.ts');
+  const spot = { x: 73, y: 125 };
+  let game = chooseSpot(newShotGame('PIG', ['A', 'B', 'C'], 'retry'), spot);
+  const missed = recordShot(game, false);
+  assert.equal(missed.spot, undefined);
+  assert.deepEqual(missed.lastShot, { spot, made: false });
+  assert.equal(missed.setter, 1);
+  game = recordShot(game, true);
+  assert.equal(chooseSpot(game, { x: 400, y: 304 }), game);
+  assert.equal(game.spot, spot);
+  game = recordShot(game, true);
+  assert.equal(game.shooter, 2);
+  assert.equal(game.spot, spot);
+  assert.equal(recordShot(game, false).spot, undefined);
+  for (const rule of ['retry', 'prove']) {
+    const lastLetter = { ...newShotGame('GO', ['A', 'B'], rule), letters: [0, 1] };
+    const match = recordShot(chooseSpot(lastLetter, spot), true);
+    const extra = recordShot(match, false);
+    assert.equal(extra.phase, rule);
+    assert.equal(extra.spot, spot);
+    assert.equal(chooseSpot(extra), extra);
+    assert.equal(recordShot(extra, rule === 'prove').spot, undefined);
+  }
 });
 
 test('Shot games resolve the final letter according to the chosen rule', async () => {
